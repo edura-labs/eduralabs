@@ -4,6 +4,9 @@ import Hero from "@/components/hero";
 import Motion from "@/components/motion";
 import ScrollTop from "@/components/scroll-top";
 import ContactForm from "@/components/contact-form";
+import WorldCta from "@/components/world-cta";
+import ScrollLine from "@/components/scroll-line";
+import Cursor from "@/components/cursor";
 import ThemeToggle from "@/components/theme";
 
 const { nav, statement, practices, work, process, launchpad, about, contact, footer } = site;
@@ -13,7 +16,8 @@ export default function Home() {
     <>
       <Motion />
       <Nav />
-      <main>
+      <main className="relative">
+        <ScrollLine />
         <Hero />
 
         {/* Statement */}
@@ -117,6 +121,8 @@ export default function Home() {
           </figure>
         </section>
 
+        <WorldCta />
+
         {/* Contact */}
         <section id="contact" className="mx-auto max-w-5xl px-6 pb-32 md:px-10">
           <div className="grid gap-12 md:grid-cols-5">
@@ -130,7 +136,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="overflow-hidden border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
             <Logo />
@@ -143,8 +149,10 @@ export default function Home() {
           </nav>
           <p className="text-sm text-muted">© Eduralabs</p>
         </div>
+        <p className="footer-wordmark" aria-hidden>eduralabs</p>
       </footer>
       <ScrollTop />
+      <Cursor />
     </>
   );
 }
