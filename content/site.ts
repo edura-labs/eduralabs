@@ -15,6 +15,16 @@ const site = {
   hero: {
     eyebrow: "Software studio · Enugu, Nigeria",
     headline: "We design and build software products.",
+    // typewriter: the intro stays, the ending rotates (first one ships in the HTML)
+    intro: "We design and build",
+    words: [
+      "software products.",
+      "products people love.",
+      "apps that feel instant.",
+      "AI that does real work.",
+      "tools teams rely on.",
+      "what comes next.",
+    ],
     sub: "Eduralabs is a software studio. We design and build web apps, mobile apps and AI features for companies, wherever they are.",
     primaryCta: { label: "Start a project", href: "#contact" },
     secondaryCta: { label: "See our work", href: "#work" },
