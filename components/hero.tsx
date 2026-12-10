@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import site from "@/content/site";
 import Fallback from "./hero-scene-fallback";
+import { useHtmlAttr } from "./theme";
 
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
 const { hero } = site;
@@ -13,16 +14,24 @@ const { hero } = site;
 export default function Hero() {
   const wrap = useRef<HTMLElement>(null);
   const progress = useRef(0);
-  const [env, setEnv] = useState({ accent: "#3B36D9", surface: "#E8EBF1", use3D: false });
+  const [use3D, setUse3D] = useState(false);
+  const theme = useHtmlAttr("data-theme", "light");
+  const [colors, setColors] = useState({ accent: "#3B36D9", surface: "#E8EBF1", spark: "#FF5A36" });
 
   useEffect(() => {
     const css = getComputedStyle(document.documentElement);
+    const v = (n: string) => css.getPropertyValue(n).trim();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- tokens only exist in the DOM; re-read on theme change
+    setColors({ accent: v("--accent"), surface: v("--surface"), spark: v("--spark") });
+  }, [theme]);
+
+  useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const gl = document.createElement("canvas").getContext("webgl2");
     // shortcut: skip 3D on ≤2-core devices; upgrade to a frame-time probe if low-end phones still struggle
     const weak = (navigator.hardwareConcurrency ?? 4) <= 2;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only values, read once after mount
-    setEnv({ accent: css.getPropertyValue("--accent").trim(), surface: css.getPropertyValue("--surface").trim(), use3D: !reduced && !!gl && !weak });
+    setUse3D(!reduced && !!gl && !weak);
     if (reduced) { progress.current = 1; return; }
 
     gsap.registerPlugin(ScrollTrigger);
@@ -38,7 +47,7 @@ export default function Hero() {
     <section ref={wrap} className="relative md:h-[170svh]" aria-label="Introduction">
       <div className="flex flex-col overflow-hidden md:sticky md:top-0 md:h-svh md:flex-row md:items-center">
         <div className="relative order-2 h-[46svh] md:absolute md:inset-y-0 md:left-[38%] md:right-0 md:order-none md:h-auto" aria-hidden>
-          {env.use3D ? <HeroScene progress={progress} accent={env.accent} surface={env.surface} /> : <Fallback accent={env.accent} surface={env.surface} />}
+          {use3D ? <HeroScene progress={progress} {...colors} /> : <Fallback {...colors} />}
         </div>
         <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 md:px-10 md:pt-24">
           <div className="max-w-2xl">

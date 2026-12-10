@@ -21,6 +21,12 @@ body {
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
+/* Theme switch: JS drives both snapshots (components/theme.tsx) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; transform-origin: 50% 40%; }
+::view-transition-new(root) { z-index: 2; transform-origin: var(--vt-x, 50%) var(--vt-y, 0); }
+::view-transition-group(root) { background: #07080c; }
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
