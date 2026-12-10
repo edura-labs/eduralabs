@@ -142,6 +142,25 @@ const site = {
     founder: { name: "Gideon Chukwuoma", role: "Founder and CEO", photo: "/team/gideon.webp" },
   },
 
+  // World band above Contact. Cities are time zones we work across, not a client list; edit freely.
+  global: {
+    eyebrow: "Built in Enugu · Working worldwide",
+    headline: "Let's build what comes next, together.",
+    sub: "One studio, every time zone. You work directly with the people designing and building your product.",
+    cta: { label: "Start a project", href: "#contact" },
+    home: { name: "Enugu", tag: "Studio", lon: 7.49, lat: 6.44, tz: "Africa/Lagos" },
+    cities: [
+      { name: "London", lon: -0.13, lat: 51.51, tz: "Europe/London" },
+      { name: "New York", lon: -74.0, lat: 40.71, tz: "America/New_York" },
+      { name: "Nairobi", lon: 36.82, lat: -1.29, tz: "Africa/Nairobi" },
+      { name: "Dubai", lon: 55.27, lat: 25.2, tz: "Asia/Dubai" },
+      { name: "São Paulo", lon: -46.63, lat: -23.55, tz: "America/Sao_Paulo" },
+      { name: "Singapore", lon: 103.82, lat: 1.35, tz: "Asia/Singapore" },
+      { name: "San Francisco", lon: -122.42, lat: 37.77, tz: "America/Los_Angeles" },
+      { name: "Johannesburg", lon: 28.05, lat: -26.2, tz: "Africa/Johannesburg" },
+    ],
+  },
+
   contact: {
     headline: "Tell us what you are building.",
     sub: "Share a few details. We will reply by email.",

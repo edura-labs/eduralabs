@@ -32,6 +32,42 @@ body {
 .tw-caret[data-blink] { animation: tw-blink 1s steps(1) infinite; }
 @keyframes tw-blink { 50% { opacity: 0; } }
 
+/* World band (components/world-cta.tsx): a deep panel in both themes */
+.world-card { background: #161A2E; }
+[data-theme="dark"] .world-card { background: #0E1017; box-shadow: inset 0 0 0 1px var(--line); }
+.world-map { mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 88%, transparent); }
+.world-pin { white-space: nowrap; font-size: 12px; color: #F5F6FA; text-shadow: 0 1px 8px rgb(0 0 0 / .8); opacity: 0; transition: opacity .5s; }
+.world-pin[data-on="1"] { opacity: 1; }
+.btn-glass { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; color: #F5F6FA; font-weight: 500;
+  background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 1px 0 rgb(255 255 255 / .18); backdrop-filter: blur(8px); transition: background .2s; }
+.btn-glass:hover { background: rgb(255 255 255 / .14); }
+
+/* Scroll line (components/scroll-line.tsx) */
+.sl-node { position: absolute; left: -3.5px; width: 8px; height: 8px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: background .4s, box-shadow .4s; }
+.sl-node[data-lit] { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 14px var(--accent); }
+
+/* Cursor (components/cursor.tsx): only on fine pointers, native cursor kept in fields */
+html.has-cursor, html.has-cursor * { cursor: none; }
+html.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: auto; }
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 999px; mix-blend-mode: difference; opacity: 0; transition: opacity .2s; }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
+.cur-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #fff; transition: opacity .2s, width .25s, height .25s, margin .25s, background .25s; }
+.cur-ring[data-hover] { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgb(255 255 255 / .08); }
+.cur-ring[data-down] { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+html.has-cursor .cur-dot[data-on], html.has-cursor .cur-ring[data-on] { opacity: 1; }
+
+/* Footer wordmark: the name pressed into the page, like the dimple in the mark; tilts up as it enters */
+.footer-wordmark {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.065em; line-height: .78; text-align: center; white-space: nowrap;
+  font-size: clamp(4.5rem, 24vw, 23rem); color: var(--surface); margin: 0; padding-top: .06em;
+  text-shadow: -.012em -.012em .02em var(--neu-lo), .012em .012em .02em var(--neu-hi);
+  mask-image: linear-gradient(#000 45%, transparent 98%); transform-origin: bottom;
+}
+@keyframes wordmark-enter { from { opacity: .3; transform: perspective(800px) translateY(30%) rotateX(50deg); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .footer-wordmark { animation: wordmark-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+} }
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
