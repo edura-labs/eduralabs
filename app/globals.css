@@ -27,6 +27,11 @@ body {
 ::view-transition-new(root) { z-index: 2; transform-origin: var(--vt-x, 50%) var(--vt-y, 0); }
 ::view-transition-group(root) { background: #07080c; }
 
+/* Typewriter caret (components/typewriter.tsx): solid while typing, blinks while holding */
+.tw-caret { display: inline-block; width: 0.07em; height: 0.85em; margin-left: 0.05em; border-radius: 2px; background: var(--accent); vertical-align: -0.06em; }
+.tw-caret[data-blink] { animation: tw-blink 1s steps(1) infinite; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

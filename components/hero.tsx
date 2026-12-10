@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import site from "@/content/site";
 import Fallback from "./hero-scene-fallback";
+import Typewriter from "./typewriter";
 import { useHtmlAttr } from "./theme";
 
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
@@ -52,7 +53,7 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 md:px-10 md:pt-24">
           <div className="max-w-2xl">
             <p className="label mb-6 flex items-center gap-3"><span className="dimple" />{hero.eyebrow}</p>
-            <h1 className="display text-[2.75rem] md:text-[5.5rem]">{hero.headline}</h1>
+            <Typewriter intro={hero.intro} words={hero.words} className="display text-[2.75rem] md:text-[5.5rem]" />
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted md:text-[1.375rem]">{hero.sub}</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href={hero.primaryCta.href} className="btn-primary">{hero.primaryCta.label}</a>
