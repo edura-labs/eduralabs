@@ -1,6 +1,6 @@
 /* Eduralabs brand tokens — see docs/brand.md */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* color — light ("putty") */
   --surface: #E8EBF1;      /* page + neumorphic control base */
@@ -35,19 +35,19 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #1A1D28;
-    --surface-2: #232735;
-    --ink: #ECEEF5;
-    --ink-muted: #A4AAC0;
-    --accent: #8F8CFF;
-    --accent-ink: #11122A;
-    --line: #343A4D;
-    --spark: #FF7A5C;
+/* dark: set by the theme toggle / head script (data-theme resolves "system") */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1A1D28;
+  --surface-2: #232735;
+  --ink: #ECEEF5;
+  --ink-muted: #A4AAC0;
+  --accent: #8F8CFF;
+  --accent-ink: #11122A;
+  --line: #343A4D;
+  --spark: #FF7A5C;
 
-    --neu-hi: #262B3A;
-    --neu-lo: #0E1017;
-    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.55);
-  }
+  --neu-hi: #262B3A;
+  --neu-lo: #0E1017;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.55);
 }

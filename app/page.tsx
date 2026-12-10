@@ -3,6 +3,7 @@ import Hero from "@/components/hero";
 import Motion from "@/components/motion";
 import ScrollTop from "@/components/scroll-top";
 import ContactForm from "@/components/contact-form";
+import ThemeToggle from "@/components/theme";
 
 const { nav, statement, practices, work, process, launchpad, about, contact, footer } = site;
 
@@ -144,7 +145,10 @@ function Nav() {
         <nav aria-label="Primary" className="hidden items-center gap-8 text-sm md:flex">
           {nav.links.map((l) => <a key={l.href} href={l.href} className="hover:text-accent">{l.label}</a>)}
         </nav>
-        <a href={nav.cta.href} className="btn-primary !min-h-11 !px-5 text-sm">{nav.cta.label}</a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a href={nav.cta.href} className="btn-primary !min-h-11 !px-4 text-sm md:!px-5">{nav.cta.label}</a>
+        </div>
       </div>
     </header>
   );
