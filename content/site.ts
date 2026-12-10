@@ -129,6 +129,7 @@ const site = {
     headline: "Built in Enugu. Working everywhere.",
     body: "Eduralabs was founded by Gideon Chukwuoma, a software developer who builds web and mobile products. We are based in Enugu, Nigeria, and work with companies anywhere. You talk directly to the people designing and building your product.",
     founderUrl: "https://gideonchukwuoma.com",
+    founder: { name: "Gideon Chukwuoma", role: "Founder and CEO", photo: "/team/gideon.webp" },
   },
 
   contact: {
