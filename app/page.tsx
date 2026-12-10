@@ -32,12 +32,12 @@ export default function Home() {
           <SectionHead label="What we do" title={practices.intro} />
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {practices.items.map((p) => (
-              <article key={p.id} data-reveal className="card p-8 md:p-10">
+              <article key={p.id} data-reveal data-spotlight className="card p-8 md:p-10">
                 <h3 className="display text-2xl md:text-3xl">{p.name}</h3>
                 <p className="mt-4 text-muted">{p.summary}</p>
                 <ul className="mt-8 flex flex-wrap gap-3">
                   {p.points.map((pt) => (
-                    <li key={pt} className="neu-out-sm rounded-full px-4 py-2 text-sm">{pt}</li>
+                    <li key={pt} className="chip">{pt}</li>
                   ))}
                 </ul>
               </article>
@@ -57,7 +57,7 @@ export default function Home() {
                   <h3 className="display mt-3 text-[1.75rem] md:text-[2.75rem]">{w.name}</h3>
                   <p className="mt-5 text-lg leading-relaxed text-muted">{w.summary}</p>
                   <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                    {w.role.map((r) => <li key={r} className="flex items-center gap-2"><span className="dimple" />{r}</li>)}
+                    {w.role.map((r) => <li key={r} className="flex items-center gap-2"><span className="dot" />{r}</li>)}
                   </ul>
                   <a href={w.url} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline">
                     Visit {new URL(w.url).hostname} <span aria-hidden>↗</span>
@@ -97,7 +97,7 @@ export default function Home() {
               <List title="Who it’s for" items={launchpad.whoFor} />
               <List title="What you get" items={launchpad.offers} />
             </div>
-            <a href={launchpad.cta.href} className="btn-primary relative mt-12">{launchpad.cta.label}</a>
+            <a href={launchpad.cta.href} className="btn-primary relative mt-12" data-magnetic>{launchpad.cta.label}</a>
           </div>
         </section>
 
@@ -115,7 +115,7 @@ export default function Home() {
               <Image src={about.founder.photo} alt={`${about.founder.name}, ${about.founder.role} of Eduralabs`} fill sizes="(min-width: 768px) 384px, 90vw" className="object-cover object-top" />
             </div>
             <figcaption className="mt-5 flex items-center gap-3">
-              <span className="dimple" />
+              <span className="dot" />
               <span><span className="font-medium">{about.founder.name}</span> <span className="text-muted">· {about.founder.role}</span></span>
             </figcaption>
           </figure>
@@ -192,7 +192,7 @@ function List({ title, items }: { title: string; items: readonly string[] }) {
     <div>
       <h3 className="label">{title}</h3>
       <ul className="mt-5 grid gap-3">
-        {items.map((it) => <li key={it} className="flex items-center gap-3 text-lg"><span className="dimple" />{it}</li>)}
+        {items.map((it) => <li key={it} className="flex items-center gap-3 text-lg"><span className="dot" />{it}</li>)}
       </ul>
     </div>
   );
@@ -202,7 +202,7 @@ function List({ title, items }: { title: string; items: readonly string[] }) {
 function Tiles({ seed }: { seed: number }) {
   const accentAt = seed % 3;
   return (
-    <div aria-hidden className="relative aspect-[4/3] overflow-hidden rounded-[36px] md:col-span-7 neu-in">
+    <div aria-hidden data-tilt className="card relative aspect-[4/3] overflow-hidden md:col-span-7">
       {[0, 1, 2].map((k) => (
         <div
           key={k}

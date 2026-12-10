@@ -5,9 +5,10 @@ import { useEffect, useRef } from "react";
 const SECTIONS = ["practices", "work", "launchpad", "about", "contact"];
 
 /**
- * A quiet line down the left gutter (wide screens only). It fills to wherever the middle of the
- * screen is, and each section's node lights as the fill reaches it. No easing: it tracks the scroll
- * exactly, so it reads as a progress mark, not an animation.
+ * A quiet dotted path down the left gutter, from the hero to the contact form. The dots light in the
+ * accent up to wherever the middle of the screen is, and each section's node lights as they reach it.
+ * No easing: it tracks the scroll exactly, so it reads as a progress mark, not an animation.
+ * Cards that run into the gutter on phones sit above it (it is drawn first, at z-0).
  */
 export default function ScrollLine() {
   const wrap = useRef<HTMLDivElement>(null);
@@ -43,9 +44,10 @@ export default function ScrollLine() {
   }, []);
 
   return (
-    <div ref={wrap} aria-hidden className="pointer-events-none absolute inset-y-0 z-10 hidden w-px bg-line xl:block" style={{ left: "max(16px, calc(50% - 664px))" }}>
-      <div ref={fill} className="absolute left-[-0.5px] top-0 w-[2px] bg-gradient-to-b from-transparent via-accent/60 to-accent">
-        <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_2px_var(--accent)]" />
+    <div ref={wrap} aria-hidden className="pointer-events-none absolute inset-y-0 z-0 w-[6px]" style={{ left: "max(5px, calc(50% - 667px))" }}>
+      <div className="sl-dots absolute inset-0 text-line-strong opacity-40" />
+      <div ref={fill} className="sl-dots absolute inset-x-0 top-0 text-accent">
+        <span className="absolute -bottom-1.5 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_14px_3px_var(--accent)]" />
       </div>
       {SECTIONS.map((id, k) => <span key={id} ref={(n) => { nodes.current[k] = n; }} className="sl-node" />)}
     </div>

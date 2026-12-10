@@ -35,7 +35,6 @@ export default function WorldCta() {
   useEffect(() => {
     const el = box.current!, cv = canvas.current!, ctx = cv.getContext("2d")!;
     const dots = landDots();
-    const home = { x: px(g.home.lon), y: py(g.home.lat) };
     const cities = g.cities.map((c) => ({ ...c, x: px(c.lon), y: py(c.lat) }));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, raf = 0, running = false, t0 = performance.now();
@@ -43,7 +42,7 @@ export default function WorldCta() {
     // Live local time on each label: true "we work across time zones" without claiming clients there.
     const clock = (tz: string) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date());
     const setTimes = () => labels.current.forEach((l, k) => {
-      const tz = k === 0 ? g.home.tz : cities[k - 1].tz;
+      const tz = cities[k].tz;
       const t = l?.querySelector("[data-time]");
       if (t) t.textContent = clock(tz);
     });
@@ -56,9 +55,11 @@ export default function WorldCta() {
       if (!running) draw(performance.now());
     };
 
-    // bezier point on the arc from home to a city, lifted toward the top
-    const arc = (c: { x: number; y: number }, s: number) => {
-      const x0 = home.x * W, y0 = home.y * H, x1 = c.x * W, y1 = c.y * H;
+    // bezier point on the arc from one city to the next, lifted toward the top
+    type P = { x: number; y: number };
+    const prev = (k: number) => cities[(k - 1 + cities.length) % cities.length];
+    const arc = (a: P, c: P, s: number) => {
+      const x0 = a.x * W, y0 = a.y * H, x1 = c.x * W, y1 = c.y * H;
       const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - Math.hypot(x1 - x0, y1 - y0) * 0.35;
       const u = 1 - s;
       return [u * u * x0 + 2 * u * s * cx + s * s * x1, u * u * y0 + 2 * u * s * cy + s * s * y1];
@@ -67,8 +68,9 @@ export default function WorldCta() {
     function draw(now: number) {
       const ms = Math.max(0, now - t0), step = FLY + HOLD; // rAF time can trail t0 by a frame
       const active = Math.floor(ms / step) % cities.length, phase = (ms % step) / FLY; // phase > 1: landed
-      // lights: home always; the current flight's head; the last few landed cities fading out
-      const lights: { x: number; y: number; k: number; c: number[] }[] = [{ x: home.x * W, y: home.y * H, k: 0.75 + 0.25 * Math.sin(now / 600), c: KILN }];
+      // lights: the city the current light leaves from (kiln, pulsing); the last few landed cities fading out
+      const from = prev(active);
+      const lights: { x: number; y: number; k: number; c: number[] }[] = reduced ? [] : [{ x: from.x * W, y: from.y * H, k: 0.6 + 0.25 * Math.sin(now / 600), c: KILN }];
       const lit = new Set<number>();
       if (reduced) cities.forEach((c, k) => { lights.push({ x: c.x * W, y: c.y * H, k: 0.7, c: GLAZE }); lit.add(k); });
       else for (let back = 0; back < 3; back++) {
@@ -97,27 +99,28 @@ export default function WorldCta() {
 
       // arcs: faint trail for lit cities, bright head on the one in flight
       ctx.lineWidth = 1.6; ctx.lineCap = "round";
-      const trace = (c: { x: number; y: number }, s0: number, s1: number, alpha: number) => {
+      const trace = (a: P, c: P, s0: number, s1: number, alpha: number) => {
         ctx.strokeStyle = `rgba(${GLAZE.join(",")},${alpha})`; ctx.beginPath();
-        for (let s = s0; s <= s1 + 1e-6; s += 0.02) { const [x, y] = arc(c, Math.min(s, s1)); if (s === s0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+        for (let s = s0; s <= s1 + 1e-6; s += 0.02) { const [x, y] = arc(a, c, Math.min(s, s1)); if (s === s0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
         ctx.stroke();
       };
-      lit.forEach((k) => trace(cities[k], 0, 1, 0.32));
+      lit.forEach((k) => trace(prev(k), cities[k], 0, 1, 0.32));
       if (!reduced && phase < 1) {
         const e = phase < 0.5 ? 2 * phase * phase : 1 - (-2 * phase + 2) ** 2 / 2; // ease in-out
-        trace(cities[active], Math.max(0, e - 0.3), e, 0.95);
-        const [hx, hy] = arc(cities[active], e);
+        trace(from, cities[active], Math.max(0, e - 0.3), e, 0.95);
+        const [hx, hy] = arc(from, cities[active], e);
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hx, hy, 2.4, 0, 7); ctx.fill();
       }
       // landing rings
-      lights.slice(1).forEach((L) => {
+      lights.filter((L) => L.c === GLAZE).forEach((L) => {
         const ring = ((now / 1400) % 1);
         ctx.strokeStyle = `rgba(${L.c.join(",")},${(1 - ring) * L.k * 0.8})`;
         ctx.beginPath(); ctx.arc(L.x, L.y, 4 + ring * 16, 0, 7); ctx.stroke();
       });
-      ctx.fillStyle = `rgb(${KILN.join(",")})`; ctx.beginPath(); ctx.arc(home.x * W, home.y * H, 3.2, 0, 7); ctx.fill();
+      if (!reduced) { ctx.fillStyle = `rgb(${KILN.join(",")})`; ctx.beginPath(); ctx.arc(from.x * W, from.y * H, 3.2, 0, 7); ctx.fill(); }
 
-      labels.current.forEach((l, k) => { if (l) l.dataset.on = k === 0 || lit.has(k - 1) ? "1" : ""; });
+      const origin = cities.indexOf(from);
+      labels.current.forEach((l, k) => { if (l) l.dataset.on = lit.has(k) || (!reduced && k === origin) ? "1" : ""; });
     }
 
     const loop = (now: number) => { draw(now); raf = requestAnimationFrame(loop); };
@@ -133,7 +136,7 @@ export default function WorldCta() {
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); clearInterval(tick); };
   }, []);
 
-  const pins = [{ name: g.home.name, tag: g.home.tag, lon: g.home.lon, lat: g.home.lat }, ...g.cities.map((c) => ({ name: c.name, tag: "", lon: c.lon, lat: c.lat }))];
+  const pins = g.cities;
 
   return (
     <section aria-labelledby="global-title" className="px-4 py-16 md:px-10">
@@ -144,8 +147,8 @@ export default function WorldCta() {
           <h2 id="global-title" className="display mt-5 text-[2.5rem] text-[#F5F6FA] md:text-[4.25rem]">{g.headline}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-[#A4AAC0]">{g.sub}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a href={g.cta.href} className="btn-primary">{g.cta.label}</a>
-            <a href={`mailto:${site.contact.email}`} className="btn-glass">{site.contact.email}</a>
+            <a href={g.cta.href} className="btn-primary" data-magnetic>{g.cta.label}</a>
+            <a href={`mailto:${site.contact.email}`} className="btn-glass" data-magnetic>{site.contact.email}</a>
           </div>
         </div>
         <div ref={box} aria-hidden className="world-map pointer-events-none relative left-1/2 -mt-10 aspect-[180/67] w-[175%] -translate-x-1/2 md:-mt-16 md:w-[min(100%,1240px)]">
@@ -158,7 +161,6 @@ export default function WorldCta() {
               style={{ left: `${px(p.lon) * 100}%`, top: `${py(p.lat) * 100}%` }}
             >
               <span className="font-medium">{p.name}</span>
-              {p.tag && <span className="opacity-70"> · {p.tag}</span>}
               <span data-time className="ml-1.5 font-mono opacity-60" />
             </span>
           ))}

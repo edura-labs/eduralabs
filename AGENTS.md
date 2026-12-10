@@ -15,7 +15,8 @@ Next 16 has breaking changes — check `node_modules/next/dist/docs/` before usi
 
 ## Rules
 - Smallest change that fully solves the task. No new dependencies without a reason in the PR.
-- Neumorphic shadows (`neu-*`) only on small controls — never on text-heavy cards.
+- Flat surfaces only: no neumorphic shadows. Cards are `.card`, controls use `.chip`, `.field`, `.icon-btn`, `.btn-primary`, `.btn-secondary`.
+- Pointer interactions go through `data-spotlight`, `data-tilt`, `data-magnetic` (handled in `components/motion.tsx`).
 - Body text ≥ 4.5:1 contrast. Every motion path must have a `prefers-reduced-motion` answer.
 - Don't invent stats, clients, testimonials or years.
 - Run `npm run lint && npm run build` before you finish.

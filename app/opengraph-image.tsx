@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Brand tokens (docs/tokens.css, light). Satori can't read CSS variables, so they're repeated here.
-const surface = "#E8EBF1", surface2 = "#F5F6FA", ink = "#161A2E", muted = "#4A5170", accent = "#3B36D9", spark = "#FF5A36";
+const surface = "#FBFBFD", surface2 = "#ECEEF4", ink = "#161A2E", muted = "#4A5170", accent = "#3B36D9", spark = "#FF5A36";
 
 const tile = (s: number, bg: string, dimple: boolean) => (
   <div style={{ position: "relative", width: s, height: s, background: bg, borderRadius: s * 0.3125, borderBottomLeftRadius: 0, display: "flex", boxShadow: "0 24px 48px -16px rgba(22,26,46,.28)" }}>

@@ -46,7 +46,35 @@ export default function Motion() {
       });
     });
 
+    // Pointer interactions, mouse and trackpad only:
+    //  data-spotlight  a soft light follows the pointer (CSS reads --mx/--my)
+    //  data-tilt       the element leans toward the pointer in 3D
+    //  data-magnetic   the element drifts a little toward the pointer
+    const off: (() => void)[] = [];
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const on = (el: HTMLElement, type: "pointermove" | "pointerleave", fn: (e: PointerEvent) => void) => {
+        el.addEventListener(type, fn);
+        off.push(() => el.removeEventListener(type, fn));
+      };
+      const rel = (el: HTMLElement, e: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+      };
+      document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((el) =>
+        on(el, "pointermove", (e) => { const p = rel(el, e); el.style.setProperty("--mx", `${p.x}px`); el.style.setProperty("--my", `${p.y}px`); }));
+      document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+        gsap.set(el, { transformPerspective: 1000 });
+        on(el, "pointermove", (e) => { const p = rel(el, e); gsap.to(el, { rotateY: (p.x / p.w - 0.5) * 9, rotateX: (0.5 - p.y / p.h) * 9, duration: 0.6, ease: "power3.out" }); });
+        on(el, "pointerleave", () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: 0.9, ease: "power3.out" }));
+      });
+      document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
+        on(el, "pointermove", (e) => { const p = rel(el, e); gsap.to(el, { x: (p.x - p.w / 2) * 0.22, y: (p.y - p.h / 2) * 0.32, duration: 0.4, ease: "power3.out" }); });
+        on(el, "pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.45)" }));
+      });
+    }
+
     return () => {
+      off.forEach((f) => f());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

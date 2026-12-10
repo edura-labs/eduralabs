@@ -13,7 +13,7 @@ const site = {
   },
 
   hero: {
-    eyebrow: "Software studio · Enugu, Nigeria",
+    eyebrow: "Software studio · Remote-first",
     headline: "We design and build software products.",
     // typewriter: the intro stays, the ending rotates (first one ships in the HTML)
     intro: "We design and build",
@@ -136,20 +136,20 @@ const site = {
   },
 
   about: {
-    headline: "Built in Enugu. Working everywhere.",
-    body: "Eduralabs was founded by Gideon Chukwuoma, a software developer who builds web and mobile products. We are based in Enugu, Nigeria, and work with companies anywhere. You talk directly to the people designing and building your product.",
+    headline: "Remote-first. Built for anywhere.",
+    body: "Eduralabs was founded by Gideon Chukwuoma, a software developer who builds web and mobile products. We are remote-first: our team works from anywhere in the world, with companies everywhere. You talk directly to the people designing and building your product.",
     founderUrl: "https://gideonchukwuoma.com",
     founder: { name: "Gideon Chukwuoma", role: "Founder and CEO", photo: "/team/gideon.webp" },
   },
 
-  // World band above Contact. Cities are time zones we work across, not a client list; edit freely.
+  // World band above Contact: a remote team, so no home base; light travels city to city. Time zones we work across, not a client list.
   global: {
-    eyebrow: "Built in Enugu · Working worldwide",
+    eyebrow: "Remote-first · Working worldwide",
     headline: "Let's build what comes next, together.",
     sub: "One studio, every time zone. You work directly with the people designing and building your product.",
     cta: { label: "Start a project", href: "#contact" },
-    home: { name: "Enugu", tag: "Studio", lon: 7.49, lat: 6.44, tz: "Africa/Lagos" },
     cities: [
+      { name: "Lagos", lon: 3.38, lat: 6.52, tz: "Africa/Lagos" },
       { name: "London", lon: -0.13, lat: 51.51, tz: "Europe/London" },
       { name: "New York", lon: -74.0, lat: 40.71, tz: "America/New_York" },
       { name: "Nairobi", lon: 36.82, lat: -1.29, tz: "Africa/Nairobi" },
@@ -193,7 +193,7 @@ const site = {
 
   meta: {
     title: "Eduralabs: Software studio for web, mobile and AI",
-    description: "Eduralabs designs and builds web apps, mobile apps and AI features for companies anywhere. Founded in Enugu, Nigeria. Start a project today.",
+    description: "Eduralabs designs and builds web apps, mobile apps and AI features for companies anywhere. A remote-first team. Start a project today.",
   },
 } as const;
 
