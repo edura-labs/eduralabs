@@ -1,0 +1,57 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import site from "@/content/site";
+import Fallback from "./hero-scene-fallback";
+
+const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
+const { hero } = site;
+
+export default function Hero() {
+  const wrap = useRef<HTMLElement>(null);
+  const progress = useRef(0);
+  const [env, setEnv] = useState({ accent: "#3B36D9", surface: "#E8EBF1", use3D: false });
+
+  useEffect(() => {
+    const css = getComputedStyle(document.documentElement);
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gl = document.createElement("canvas").getContext("webgl2");
+    // shortcut: skip 3D on ≤2-core devices; upgrade to a frame-time probe if low-end phones still struggle
+    const weak = (navigator.hardwareConcurrency ?? 4) <= 2;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only values, read once after mount
+    setEnv({ accent: css.getPropertyValue("--accent").trim(), surface: css.getPropertyValue("--surface").trim(), use3D: !reduced && !!gl && !weak });
+    if (reduced) { progress.current = 1; return; }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const st = ScrollTrigger.create({
+      // desktop: sticky stage, assemble over the extra 70svh; mobile: normal flow, assemble as the hero scrolls up
+      trigger: wrap.current, start: "top top", end: matchMedia("(min-width: 768px)").matches ? "bottom bottom" : "bottom 30%",
+      onUpdate: (s) => { progress.current = s.progress; },
+    });
+    return () => st.kill();
+  }, []);
+
+  return (
+    <section ref={wrap} className="relative md:h-[170svh]" aria-label="Introduction">
+      <div className="flex flex-col overflow-hidden md:sticky md:top-0 md:h-svh md:flex-row md:items-center">
+        <div className="relative order-2 h-[46svh] md:absolute md:inset-y-0 md:left-[38%] md:right-0 md:order-none md:h-auto" aria-hidden>
+          {env.use3D ? <HeroScene progress={progress} accent={env.accent} surface={env.surface} /> : <Fallback accent={env.accent} surface={env.surface} />}
+        </div>
+        <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 md:px-10 md:pt-24">
+          <div className="max-w-2xl">
+            <p className="label mb-6 flex items-center gap-3"><span className="dimple" />{hero.eyebrow}</p>
+            <h1 className="display text-[2.75rem] md:text-[5.5rem]">{hero.headline}</h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted md:text-[1.375rem]">{hero.sub}</p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a href={hero.primaryCta.href} className="btn-primary">{hero.primaryCta.label}</a>
+              <a href={hero.secondaryCta.href} className="btn-ghost">{hero.secondaryCta.label}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
