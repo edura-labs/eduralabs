@@ -4,7 +4,7 @@ Owner: Gideon Chukwuoma (founder). Lead: Claude. Domain: eduralabs.com (Hostinge
 Contact: hello@eduralabs.com. LinkedIn: https://www.linkedin.com/company/eduralabs/
 
 ## Positioning (fixed)
-Eduralabs is a **software studio that builds products for companies**. Nigerian-founded (Enugu), works with clients anywhere.
+Eduralabs is a **software studio that builds products for companies**. Remote-first: the team works from anywhere in the world, with clients anywhere.
 Do NOT use the old 2022 blueprint (edtech-for-schools). Do not invent client counts, revenue, years-in-business, awards, team size or testimonials.
 
 ## Practices (sections of Eduralabs)
@@ -30,11 +30,11 @@ Do NOT use the old 2022 blueprint (edtech-for-schools). Do not invent client cou
 8. About / founder line
 9. Contact: form (name, email, company optional, topic select, budget optional, message) → emails hello@eduralabs.com
 10. Footer: email, LinkedIn, © year, small nav
-+ Floating neumorphic scroll-to-top button.
++ Floating scroll-to-top button, and a dotted scroll path from the hero to the last section.
 
 ## Design constraints
 - Apple-minimal: generous whitespace, few typefaces, one signature element, everything else quiet.
-- Neumorphism ONLY on small controls (scroll-to-top, chips, toggles, form fields, small buttons). Never on text-heavy cards. Must keep WCAG contrast (4.5:1 body text).
+- Flat, Apple-style surfaces: no neumorphism. Hairline edges on controls, flat panels for cards. Must keep WCAG contrast (4.5:1 body text, 3:1 control edges).
 - 3D: one signature scene (hero) that can echo once later. Lazy-loaded, static fallback, off under prefers-reduced-motion and on low-power devices.
 - Smooth scroll (Lenis) + parallax (GSAP ScrollTrigger). All motion disabled under prefers-reduced-motion.
 - Performance budget: good LCP on mid-range Android over 4G. Hero text renders before 3D.

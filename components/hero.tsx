@@ -52,12 +52,12 @@ export default function Hero() {
         </div>
         <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 md:px-10 md:pt-24">
           <div className="max-w-2xl">
-            <p className="label mb-6 flex items-center gap-3"><span className="dimple" />{hero.eyebrow}</p>
+            <p className="label mb-6 flex items-center gap-2.5"><span className="dot" />{hero.eyebrow}</p>
             <Typewriter intro={hero.intro} words={hero.words} className="display text-[2.75rem] md:text-[5.5rem]" />
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted md:text-[1.375rem]">{hero.sub}</p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href={hero.primaryCta.href} className="btn-primary">{hero.primaryCta.label}</a>
-              <a href={hero.secondaryCta.href} className="btn-ghost">{hero.secondaryCta.label}</a>
+              <a href={hero.primaryCta.href} className="btn-primary" data-magnetic>{hero.primaryCta.label}</a>
+              <a href={hero.secondaryCta.href} className="btn-secondary" data-magnetic>{hero.secondaryCta.label}</a>
             </div>
           </div>
         </div>

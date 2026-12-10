@@ -2,30 +2,25 @@
 :root {
   color-scheme: light;
 
-  /* color — light ("putty") */
-  --surface: #E8EBF1;      /* page + neumorphic control base */
-  --surface-2: #F5F6FA;    /* raised panels, cards, inputs */
-  --ink: #161A2E;          /* text, logo */
-  --ink-muted: #4A5170;    /* secondary text */
-  --accent: #3B36D9;       /* "glaze" ultramarine: CTA fill, links, focus */
+  /* color — light: near-white page, quiet panels, one blue for action */
+  --surface: #FBFBFD;      /* page */
+  --surface-2: #F2F3F7;    /* panels, cards, segmented tracks, inputs */
+  --ink: #161A2E;          /* "graphite": text, logo */
+  --ink-muted: #4A5170;    /* secondary text (7.4:1 on surface) */
+  --accent: #3B36D9;       /* "glaze": CTA fill, links, focus (7.5:1 on surface) */
   --accent-ink: #FFFFFF;   /* text on accent */
-  --line: #C9CEDB;         /* hairlines (decorative, not for meaning) */
-  --spark: #FF5A36;        /* fills/dots only — never text in light mode */
+  --line: #E3E5EC;         /* hairlines between things (decorative) */
+  --line-strong: #868B9E;  /* control edges: inputs, outlined buttons (3.3:1, meets non-text contrast) */
+  --spark: #FF5A36;        /* "kiln": fills/dots only — never text in light mode */
 
-  /* neumorphism — small controls only */
-  --neu-hi: #FFFFFF;
-  --neu-lo: #C3C9D6;
-  --shadow-neu-out: -6px -6px 14px var(--neu-hi), 6px 6px 14px var(--neu-lo);
-  --shadow-neu-out-sm: -3px -3px 7px var(--neu-hi), 3px 3px 7px var(--neu-lo);
-  --shadow-neu-in: inset -4px -4px 9px var(--neu-hi), inset 4px 4px 9px var(--neu-lo);
-  --shadow-soft: 0 1px 2px rgb(22 26 46 / 0.06), 0 12px 32px -12px rgb(22 26 46 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(22 26 46 / 0.05), 0 12px 32px -16px rgb(22 26 46 / 0.16);
 
   /* radius */
   --radius-xs: 6px;
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-tile: 31.25%;   /* the mark's corner ratio (20/64) */
   --radius-pill: 999px;
 
@@ -38,16 +33,14 @@
 /* dark: set by the theme toggle / head script (data-theme resolves "system") */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --surface: #1A1D28;
-  --surface-2: #232735;
+  --surface: #0B0C10;
+  --surface-2: #16181F;
   --ink: #ECEEF5;
   --ink-muted: #A4AAC0;
   --accent: #8F8CFF;
   --accent-ink: #11122A;
-  --line: #343A4D;
+  --line: #262A35;
+  --line-strong: #6D7385;
   --spark: #FF7A5C;
-
-  --neu-hi: #262B3A;
-  --neu-lo: #0E1017;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.55);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
 }

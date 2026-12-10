@@ -75,13 +75,13 @@ export default function ThemeToggle() {
         type="button"
         onClick={(e) => setTheme(PREFS[(PREFS.indexOf(pref) + 1) % 3], e.currentTarget)}
         aria-label={`Theme: ${LABEL[pref]}. Switch theme`}
-        className="neu-out-sm grid size-11 place-items-center rounded-full md:hidden"
+        className="icon-btn size-11 md:hidden"
       >
         <Icon p={pref} />
       </button>
 
-      {/* regular: segmented dimple track, the active option is raised out of it */}
-      <div role="radiogroup" aria-label="Theme" className="neu-in hidden items-center gap-1 rounded-full p-1 md:flex">
+      {/* regular: a segmented control; the active option sits on a raised pill */}
+      <div role="radiogroup" aria-label="Theme" className="hidden items-center gap-0.5 rounded-full bg-surface-2 p-1 shadow-[inset_0_0_0_1px_var(--line)] md:flex">
         {PREFS.map((p) => (
           <button
             key={p}
@@ -91,7 +91,7 @@ export default function ThemeToggle() {
             aria-label={LABEL[p]}
             title={LABEL[p]}
             onClick={(e) => setTheme(p, e.currentTarget)}
-            className={`grid size-9 place-items-center rounded-full transition-[box-shadow,color] duration-300 ${pref === p ? "neu-out-sm text-accent" : "text-muted hover:text-ink"}`}
+            className={`grid size-9 place-items-center rounded-full transition-[background,box-shadow,color] duration-300 ${pref === p ? "bg-surface text-accent shadow-[var(--shadow-soft)]" : "text-muted hover:text-ink"}`}
           >
             <Icon p={p} />
           </button>

@@ -39,10 +39,10 @@ export default function HeroSceneFallback({ accent, surface, spark, className }:
           <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="0.3" y2="1">
             <stop offset="0" style={{ stopColor: "white" }} stopOpacity="0.5" />
             <stop offset="0.5" style={{ stopColor: "white" }} stopOpacity="0" />
-            <stop offset="1" style={{ stopColor: shade }} stopOpacity="0.08" />
+            <stop offset="1" style={{ stopColor: shade }} stopOpacity="0.16" />
           </linearGradient>
           <filter id={`${id}-soft`} x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="3" dy="5" stdDeviation="4" style={{ floodColor: shade }} floodOpacity="0.13" />
+            <feDropShadow dx="3" dy="5" stdDeviation="4" style={{ floodColor: shade }} floodOpacity="0.26" />
             <feDropShadow dx="-2" dy="-2" stdDeviation="2.5" style={{ floodColor: "white" }} floodOpacity="0.75" />
           </filter>
           <radialGradient id={`${id}-dimple`} cx="0.42" cy="0.38" r="0.62">
@@ -66,7 +66,7 @@ export default function HeroSceneFallback({ accent, surface, spark, className }:
           const fill = kind === "accent" ? accent : kind === "spark" ? spark : surface;
           return (
             <g key={i} filter={`url(#${id}-soft)`}>
-              <rect x={x} y={y} width={W} height={H} rx={r} fill={fill} />
+              <rect x={x} y={y} width={W} height={H} rx={r} fill={fill} stroke={shade} strokeOpacity="0.1" />
               <rect x={x} y={y} width={W} height={H} rx={r} fill={`url(#${id}-shade)`} />
               {kind === "accent" && <circle cx={cx * U} cy={y + H / 2} r={H * 0.3} fill={`url(#${id}-dimple)`} />}
             </g>

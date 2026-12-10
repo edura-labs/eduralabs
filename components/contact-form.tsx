@@ -37,7 +37,7 @@ export default function ContactForm() {
   }
 
   if (state === "sent") {
-    return <p role="status" className="neu-in rounded-3xl p-8 text-lg">{contact.success}</p>;
+    return <p role="status" className="card p-8 text-lg">{contact.success}</p>;
   }
 
   return (
