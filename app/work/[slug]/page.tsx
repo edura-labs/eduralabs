@@ -17,6 +17,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   if (!p) notFound();
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
+  const gallery = p.shots[0]?.kind === "desktop" ? p.shots.slice(1) : p.shots;
+  const desktopShots = gallery.filter((shot) => shot.kind === "desktop");
+  const mobileShots = gallery.filter((shot) => shot.kind === "mobile");
   const spec = [
     ["Role", p.role.join(", ")],
     ["Client", p.kind === "product" ? "Our own product, built by our founder" : p.client],
@@ -52,19 +55,29 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </section>
 
       <section className="mx-auto max-w-7xl px-6 md:px-10">
-        <div data-tilt className="card card-3d p-3 md:p-4"><Cover p={p} seed={i} priority /></div>
+        <div data-tilt className="card card-3d p-3 md:p-4"><Cover p={p} seed={i} /></div>
       </section>
 
-      {p.shots.length > 1 && (
-        <section className="mx-auto max-w-7xl px-6 py-24 md:px-10" aria-label="Screens">
-          <div className={`grid gap-6 ${p.shots[0].kind === "mobile" ? "grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" : "md:grid-cols-2"}`}>
-            {p.shots.slice(p.shots[0].kind === "mobile" ? 0 : 1).map((s) => (
+      {gallery.length > 0 && (
+        <section className="mx-auto grid max-w-7xl gap-10 px-6 pt-16 md:px-10 md:pt-24" aria-label="Screens">
+          <div className={`grid items-start gap-6 ${mobileShots.length === 1 ? "md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]" : "md:grid-cols-2"}`}>
+            {(mobileShots.length === 1 ? [...desktopShots, ...mobileShots] : desktopShots).map((s) => (
               <figure key={s.src} data-reveal>
                 <Frame shot={s} />
                 <figcaption className="mt-3 text-sm text-muted">{s.alt}</figcaption>
               </figure>
             ))}
           </div>
+          {mobileShots.length > 1 && (
+            <div className="grid grid-cols-2 items-start gap-6 sm:grid-cols-3 xl:grid-cols-6">
+              {mobileShots.map((s) => (
+                <figure key={s.src} data-reveal>
+                  <Frame shot={s} />
+                  <figcaption className="mt-3 text-sm text-muted">{s.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -72,13 +85,13 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         {p.steps.map((s) => (
           <article key={s.title} data-reveal className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-10">
             <h2 className="label pt-1">{s.title}</h2>
-            <div className="grid gap-4 text-lg leading-relaxed">{s.body.map((b) => <p key={b}>{b}</p>)}</div>
+            <div className="grid gap-4 text-lg leading-relaxed wrap-anywhere">{s.body.map((b) => <p key={b}>{b}</p>)}</div>
           </article>
         ))}
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-32 md:px-10">
-        <Link href={`/work/${next.slug}`} data-tilt data-spotlight className="card card-3d group flex flex-wrap items-center justify-between gap-6 p-8 md:p-12">
+        <Link href={`/work/${next.slug}#top`} data-tilt data-spotlight className="card card-3d group flex flex-wrap items-center justify-between gap-6 p-8 md:p-12">
           <div data-depth>
             <p className="text-sm text-muted">Next case study</p>
             <p className="display mt-2 text-[2rem] md:text-[3rem]">{next.name}</p>

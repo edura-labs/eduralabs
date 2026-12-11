@@ -19,10 +19,8 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 - [x] README rewritten for the multi-page structure.
 
 ## To do, in order
-5. **Real snapshots** of altiorcrm.com, elinaacademy.com and westernpacificsolutionslimited.com. (Altior Logistics done: an 800×500 hero snapshot in `public/work/altior-logistics/`. Per Gideon it is shown in progress, with no link to staging.)
-   - Desktop at 1440×900 and phone at 390×844, saved as webp in `public/work/<slug>/`, then added to that project's `shots` in `content/work.ts`. Desktop shots show in a browser frame, phone shots in a phone frame.
-   - **Blocked:** Claude's network can't reach these sites. Gideon has been asked to allow the 4 domains in claude.ai Settings → Capabilities. If you can browse, capture them with Playwright.
-   - Snapshots can be taken through the built-in browser on Gideon's Mac: its screenshots save as files at 800px wide.
+5. [x] **Real snapshots.** AltiorCRM, Elina Academy and Western Pacific have desktop hero covers and additional desktop and mobile screenshots. Wisperia uses its Google Play listing as the cover and retains its app screens. Altior Logistics retains its hero, adds two marketing-page snapshots, and remains in progress without a staging link.
+   - The shared scroll line uses the content height and case-study links target the top of the destination. The site privacy policy is linked in the footer and both forms.
 6. **Page-speed pass.**
    - Only the hero is `priority`; check that every other `next/image` lazy-loads.
    - The 3D hero is already lazy (`dynamic`, no SSR) with the fallback shown first. Check that nothing above the fold starts at `opacity: 0` before JS runs; `data-reveal` only applies below the fold.
