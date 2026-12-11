@@ -106,9 +106,7 @@ const site = {
 
   about: {
     headline: "Remote-first. Built for anywhere.",
-    body: "Eduralabs was founded by Gideon Chukwuoma, a software developer who builds web and mobile products. We are remote-first: our team works from anywhere in the world, with companies everywhere. You talk directly to the people designing and building your product.",
-    founderUrl: "https://gideonchukwuoma.com",
-    founder: { name: "Gideon Chukwuoma", role: "Founder and CEO", photo: "/team/gideon.webp" },
+    body: "Our team works remotely with companies around the world. You talk directly to the people designing and building your product.",
   },
 
   // World band above Contact: a remote team, so no home base; light travels city to city. Time zones we work across, not a client list.
