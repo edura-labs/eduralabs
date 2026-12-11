@@ -1,55 +1,97 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
-const SECTIONS = ["practices", "work", "launchpad", "about", "contact"];
+type Geo = { d: string; w: number; h: number; nodes: { x: number; y: number; at: number }[]; samples: number[] };
 
 /**
- * A quiet dotted path down the left gutter, from the hero to the contact form. The dots light in the
- * accent up to wherever the middle of the screen is, and each section's node lights as they reach it.
- * No easing: it tracks the scroll exactly, so it reads as a progress mark, not an animation.
- * Cards that run into the gutter on phones sit above it (it is drawn first, at z-0).
+ * A dotted path that weaves from the hero to the last section: it swings to the right edge, back to the
+ * left, and so on, one swing per section. It sits behind the page (z -1) and fades as it crosses the
+ * middle, so it reads as passing into depth behind the content. The dots light in the accent up to the
+ * middle of the screen, and each section's node lights as the path reaches it. It tracks the scroll
+ * exactly, with no easing, so it reads as a progress mark rather than an animation.
  */
 export default function ScrollLine() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const fill = useRef<HTMLDivElement>(null);
-  const nodes = useRef<(HTMLSpanElement | null)[]>([]);
+  const path = usePathname();
+  const svg = useRef<SVGSVGElement>(null);
+  const reveal = useRef<SVGPathElement>(null);
+  const head = useRef<SVGCircleElement>(null);
+  const [geo, setGeo] = useState<Geo | null>(null);
 
+  // geometry: one waypoint per top-level section of <main>
   useEffect(() => {
-    const el = wrap.current!, main = el.parentElement!;
-    let tops: number[] = [], raf = 0;
-
-    const measure = () => {
-      const base = main.getBoundingClientRect().top + scrollY;
-      tops = SECTIONS.map((id) => {
-        const s = document.getElementById(id);
-        return s ? s.getBoundingClientRect().top + scrollY - base + 8 : -1;
-      });
-      tops.forEach((t, k) => { const n = nodes.current[k]; if (n) n.style.top = `${t}px`; });
-      update();
+    const main = svg.current?.parentElement;
+    if (!main) return;
+    const build = () => {
+      const w = main.clientWidth, h = main.scrollHeight;
+      const edge = Math.max(10, Math.min(40, (w - 1280) / 2 + 24));
+      const base = main.getBoundingClientRect().top;
+      const ys = Array.from(main.children)
+        .filter((c) => c.tagName === "SECTION")
+        .map((s) => s.getBoundingClientRect().top - base);
+      if (ys.length < 2) return setGeo(null);
+      const pts = ys.map((y, i) => ({ x: i % 2 ? w - edge : edge, y: Math.max(y, 0) + (i ? 0 : Math.min(innerHeight * 0.55, 420)) }));
+      pts.push({ x: pts.length % 2 ? w - edge : edge, y: h - 24 });
+      let d = `M${pts[0].x} ${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], dy = (b.y - a.y) * 0.5;
+        d += ` C${a.x} ${a.y + dy} ${b.x} ${b.y - dy} ${b.x} ${b.y}`;
+      }
+      // length ↔ y lookup (y always grows along the path), and each node's length
+      const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      probe.setAttribute("d", d);
+      const L = probe.getTotalLength(), N = 400, samples: number[] = [];
+      for (let k = 0; k <= N; k++) samples.push(probe.getPointAtLength((L * k) / N).y);
+      const lenAt = (y: number) => { let k = 0; while (k < N && samples[k] < y) k++; return (L * k) / N; };
+      setGeo({ d, w, h, samples, nodes: pts.slice(0, -1).map((p) => ({ ...p, at: lenAt(p.y) })) });
     };
+    build();
+    const ro = new ResizeObserver(build);
+    ro.observe(main);
+    return () => ro.disconnect();
+  }, [path]);
+
+  // progress: light the path up to the middle of the screen
+  useEffect(() => {
+    if (!geo || !svg.current || !reveal.current) return;
+    const s = svg.current, r = reveal.current, L = r.getTotalLength(), N = geo.samples.length - 1;
+    let raf = 0;
     const update = () => {
       raf = 0;
-      const y = scrollY + innerHeight * 0.5 - (main.getBoundingClientRect().top + scrollY);
-      const h = Math.max(0, Math.min(y, main.offsetHeight));
-      fill.current!.style.height = `${h}px`;
-      tops.forEach((t, k) => { const n = nodes.current[k]; if (n) n.toggleAttribute("data-lit", t >= 0 && h >= t); });
+      const y = innerHeight * 0.55 - s.getBoundingClientRect().top;
+      let k = 0;
+      while (k < N && geo.samples[k] < y) k++;
+      const lit = (L * k) / N;
+      r.style.strokeDashoffset = `${L - lit}`;
+      const pt = r.getPointAtLength(lit);
+      head.current?.setAttribute("cx", `${pt.x}`);
+      head.current?.setAttribute("cy", `${pt.y}`);
+      s.querySelectorAll<SVGCircleElement>("[data-node]").forEach((n, i) => n.classList.toggle("lit", lit >= geo.nodes[i].at - 1));
     };
+    r.style.strokeDasharray = `${L} ${L}`;
+    update();
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-
-    const ro = new ResizeObserver(measure);
-    ro.observe(main);
     addEventListener("scroll", onScroll, { passive: true });
-    return () => { ro.disconnect(); removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, []);
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, [geo]);
 
   return (
-    <div ref={wrap} aria-hidden className="pointer-events-none absolute inset-y-0 z-0 w-[6px]" style={{ left: "max(5px, calc(50% - 667px))" }}>
-      <div className="sl-dots absolute inset-0 text-line-strong opacity-40" />
-      <div ref={fill} className="sl-dots absolute inset-x-0 top-0 text-accent">
-        <span className="absolute -bottom-1.5 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_14px_3px_var(--accent)]" />
-      </div>
-      {SECTIONS.map((id, k) => <span key={id} ref={(n) => { nodes.current[k] = n; }} className="sl-node" />)}
-    </div>
+    <svg ref={svg} aria-hidden className="scroll-line" width={geo?.w ?? 0} height={geo?.h ?? 0} viewBox={geo ? `0 0 ${geo.w} ${geo.h}` : undefined}>
+      {geo && (
+        <>
+          <defs>
+            <mask id="sl-lit" maskUnits="userSpaceOnUse">
+              <path ref={reveal} d={geo.d} fill="none" stroke="#fff" strokeWidth="14" />
+            </mask>
+          </defs>
+          <path d={geo.d} className="sl-dim" />
+          <path d={geo.d} className="sl-lit" mask="url(#sl-lit)" />
+          {geo.nodes.map((n, i) => <circle key={i} data-node cx={n.x} cy={n.y} r="5.5" className="sl-node" />)}
+          <circle ref={head} r="4" className="sl-head" />
+        </>
+      )}
+    </svg>
   );
 }

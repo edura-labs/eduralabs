@@ -130,13 +130,13 @@ function Blocks({ progress, accent, surface, spark }: Omit<HeroSceneProps, "clas
     const g = group.current;
     const l = layout.current;
     if (g && l) {
-      // Composition: right half on wide screens (text sits left), lower-centre on portrait.
+      // Composition: big and pushed right on wide screens (text sits left); big and centred in its own band on portrait.
       const aspect = size.width / Math.max(1, size.height);
       const wide = aspect >= 1.1;
       const vp = state.viewport.getCurrentViewport(state.camera, [0, 0, 0]);
-      l.position.x = wide ? vp.width * 0.22 : 0;
-      l.position.y = wide ? vp.height * 0.05 : -vp.height * 0.25;
-      l.scale.setScalar(wide ? Math.min(0.74, vp.width / 12.5) : Math.min(0.55, vp.width / 5.4));
+      l.position.x = wide ? vp.width * 0.27 : 0;
+      l.position.y = wide ? vp.height * 0.02 : -vp.height * 0.04;
+      l.scale.setScalar(wide ? Math.min(1.05, vp.width / 8.6) : Math.min(0.95, vp.width / 3.6));
       const px = finePointer ? state.pointer.x : 0;
       const py = finePointer ? state.pointer.y : 0;
       const baseY = -0.55 + p * 0.25; // slow quarter-turn settle as it assembles
