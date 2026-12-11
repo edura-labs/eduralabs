@@ -17,6 +17,7 @@ export default function Hero() {
   const wrap = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [use3D, setUse3D] = useState(false);
+  const [slow, setSlow] = useState(false);
   const theme = useHtmlAttr("data-theme", "light");
   const [colors, setColors] = useState({ accent: "#3B36D9", surface: "#E8EBF1", spark: "#FF5A36" });
 
@@ -30,10 +31,11 @@ export default function Hero() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const gl = document.createElement("canvas").getContext("webgl2");
-    // shortcut: skip 3D on ≤2-core devices; upgrade to a frame-time probe if low-end phones still struggle
-    const weak = (navigator.hardwareConcurrency ?? 4) <= 2;
+    // No core-count gate: iOS reports 2 cores on every iPhone and Brave randomises the value, so phones
+    // that run this easily were shown the static picture. HeroScene measures real frame times instead
+    // and calls onSlow on a device that genuinely can't keep up.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only values, read once after mount
-    setUse3D(!reduced && !!gl && !weak);
+    setUse3D(!reduced && !!gl);
     if (reduced) { progress.current = 1; return; }
 
     gsap.registerPlugin(ScrollTrigger);
@@ -49,7 +51,7 @@ export default function Hero() {
     <section ref={wrap} className="relative md:h-[170svh]" aria-label="Introduction">
       <div className="flex flex-col overflow-hidden md:sticky md:top-0 md:h-svh md:flex-row md:items-center">
         <div className="relative order-2 h-[58svh] md:absolute md:inset-y-0 md:left-[30%] md:right-0 md:order-none md:h-auto" aria-hidden>
-          {use3D ? <HeroScene progress={progress} {...colors} /> : <Fallback {...colors} />}
+          {use3D && !slow ? <HeroScene progress={progress} onSlow={() => setSlow(true)} {...colors} /> : <Fallback {...colors} />}
         </div>
         <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 md:px-10 md:pt-24">
           <div className="max-w-2xl">

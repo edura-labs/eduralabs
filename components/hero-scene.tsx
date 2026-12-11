@@ -17,6 +17,8 @@ export type HeroSceneProps = {
   /** Optional tiny "kiln" spark tile (one small block). Omit to hide. */
   spark?: string;
   className?: string;
+  /** Called once if the device renders this scene too slowly; the hero then shows the static picture. */
+  onSlow?: () => void;
 };
 
 type Block = {
@@ -193,7 +195,25 @@ function CameraAim() {
   return null;
 }
 
-export default function HeroScene({ progress, accent, surface, spark, className }: HeroSceneProps) {
+/**
+ * Measures real rendering speed instead of guessing from the core count (iPhones report 2 cores
+ * whatever they have, and Brave randomises it). Skips the first frames (shader compile), then
+ * averages 60 rendered frames; under ~28 fps the device is too slow and the static picture takes over.
+ */
+function PerfProbe({ onSlow }: { onSlow?: () => void }) {
+  const n = useRef(0);
+  const total = useRef(0);
+  useFrame((_, delta) => {
+    if (!onSlow || n.current > 75) return;
+    n.current++;
+    if (n.current <= 15) return;
+    total.current += Math.min(delta, 0.25); // a resumed tab can report one huge delta
+    if (n.current === 75 && total.current / 60 > 1 / 28) onSlow();
+  });
+  return null;
+}
+
+export default function HeroScene({ progress, accent, surface, spark, className, onSlow }: HeroSceneProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
 
@@ -217,6 +237,7 @@ export default function HeroScene({ progress, accent, surface, spark, className 
         aria-hidden
       >
         <CameraAim />
+        <PerfProbe onSlow={onSlow} />
         {/* flat (no tone mapping) keeps the putty true to the page colour; intensities are ×π-scaled */}
         <hemisphereLight args={["white", surface, 0.95]} />
         <ambientLight intensity={1.05} />
