@@ -151,7 +151,7 @@ export default function WorldCta() {
             <a href={`mailto:${site.contact.email}`} className="btn-glass" data-magnetic>{site.contact.email}</a>
           </div>
         </div>
-        <div ref={box} aria-hidden className="world-map pointer-events-none relative left-1/2 -mt-10 aspect-[180/67] w-[175%] -translate-x-1/2 md:-mt-16 md:w-[min(100%,1240px)]">
+        <div ref={box} aria-hidden data-speed="0.18" className="world-map pointer-events-none relative left-1/2 -mt-10 aspect-[180/67] w-[175%] -translate-x-1/2 md:-mt-16 md:w-[min(100%,1240px)]">
           <canvas ref={canvas} className="absolute inset-0 size-full" />
           {pins.map((p, k) => (
             <span

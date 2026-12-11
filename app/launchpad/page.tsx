@@ -12,7 +12,7 @@ export default function LaunchpadPage() {
   return (
     <>
       <section className="launchpad-hero relative overflow-hidden px-6 pb-20 pt-36 md:px-10 md:pb-28 md:pt-44">
-        <div aria-hidden className="launchpad-orbit" />
+        <div aria-hidden data-speed="0.45" className="launchpad-orbit" />
         <div className="relative mx-auto max-w-7xl">
           <p className="label lp-eyebrow flex items-center gap-2.5"><span className="dot" />{lp.eyebrow}</p>
           <h1 className="display mt-5 max-w-4xl text-[2.75rem] text-white md:text-[5.5rem]">{lp.title}</h1>
