@@ -3,18 +3,9 @@
 Whoever picks this up (Codex or Claude) starts here. When you finish an item, tick it off, add notes, and commit.
 
 ## Where we are
-- `main` is the live single-page site.
-- Branch **`wip/multipage-site`** turns it into a multi-page site and applies the owner's latest fix list. Work there, and merge to `main` only when every item below is done and `npm run build` passes.
-
-## Done on the branch (in the code, not yet visually tested)
-- [x] Hero 3D blocks are bigger, sit further right on desktop and centred on phones (`hero-scene.tsx`, `hero.tsx`).
-- [x] Case-study data for 5 projects in `content/work.ts`: AltiorCRM, Elina Academy, Western Pacific, Wisperia, and Altior Logistics (in progress).
-- [x] Page copy in `content/pages.ts`: About (vision, mission, values, CEO), Launchpad (requirements, offers, steps, FAQ, form copy), Contact (enquiry kinds with their email subject prefixes), Work.
-- [x] Wisperia screenshots in `public/work/wisperia/` (960×2086 webp).
-- [x] `components/nav.tsx`: glass pill, letter-roll tabs, pointer light, `aria-current` from the pathname, and a full-screen phone menu.
-- [x] `components/footer.tsx` and `components/ui.tsx`, the shared building blocks.
-- [x] `components/scroll-line.tsx` rewritten as a weaving SVG path, with one swing per `<section>` of `<main>`.
-- [x] `components/motion.tsx` re-attaches on every route change. `data-tilt` cards now lift their `data-depth` children.
+- The multi-page site is **live** on eduralabs.com. `main` has `b3eebf6`, merged through PR #2 on 11 Dec 2026.
+- Keep working on the branch **`wip/multipage-site`**. Update it from `main` first: `git pull origin main`.
+- When an item below is finished, built and checked, open a pull request into `main`. Merging that PR deploys it.
 
 ## Incident, 11 Dec 2026
 PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (54cdb31). Vercel deployed it and the live page went blank. Fix: Instant Rollback in Vercel, then merge the finished branch. Rule added to AGENTS.md: merging into `main` deploys.
