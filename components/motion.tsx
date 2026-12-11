@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * One place for all page motion, driven by data attributes:
- *  data-speed="0.2"  parallax drift (positive = slower than scroll)
+ *  data-speed="0.2"  parallax drift within the parent (positive = slower than scroll)
  *  data-reveal       fade/rise in once when scrolled into view
  *  data-line         statement lines that brighten as they pass the middle
  * Everything is skipped under prefers-reduced-motion. Smooth scrolling starts once; the scroll
@@ -33,10 +33,15 @@ export default function Motion() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
-        const s = Number(el.dataset.speed) * 100;
-        gsap.fromTo(el, { y: -s }, {
-          y: s, ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+        const speed = Number(el.dataset.speed);
+        // Keep the travel proportional on narrow screens, with a cap on desktop.
+        const offset = () => speed * Math.min(100, document.documentElement.clientWidth / 8);
+        gsap.fromTo(el, { y: () => -offset() }, {
+          y: offset, ease: "none",
+          scrollTrigger: {
+            trigger: el.parentElement, start: "top bottom", end: "bottom top",
+            scrub: true, invalidateOnRefresh: true,
+          },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -86,8 +91,9 @@ export default function Motion() {
       });
     }
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
+      cancelAnimationFrame(refresh);
       off.forEach((f) => f());
       ctx.revert();
     };
