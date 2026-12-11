@@ -23,6 +23,28 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: site.meta.title, description: site.meta.description },
 };
 
+// Structured data: tells Google the studio's name, logo, contact and founder (JSON-LD).
+const { url, name, description } = site.meta;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${url}/#organization`,
+      name,
+      url: `${url}/`,
+      logo: `${url}/brand/icon-512.png`,
+      description,
+      email: site.contact.email,
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, availableLanguage: ["English"] },
+      founder: { "@type": "Person", name: "Gideon Chukwuoma", jobTitle: "Founder and CEO", url: "https://gideonchukwuoma.com" },
+      sameAs: [site.footer.linkedin],
+      knowsAbout: ["Software engineering", "Web applications", "Mobile applications", "Product design", "Artificial intelligence"],
+    },
+    { "@type": "WebSite", "@id": `${url}/#website`, name, url: `${url}/`, publisher: { "@id": `${url}/#organization` } },
+  ],
+};
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FBFBFD" },
@@ -40,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <Suspense><Motion /></Suspense>
         <Suspense><Nav /></Suspense>
         <main id="main" className="relative isolate">
