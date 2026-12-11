@@ -83,6 +83,67 @@ html.has-cursor .cur-dot[data-on], html.has-cursor .cur-ring[data-on] { opacity:
   .footer-wordmark { animation: wordmark-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
 } }
 
+/* Intro (components/intro.tsx): building blocks drop in and stack into the mark, the wordmark rises,
+   then the screen wipes up. Plays once per visit: the head script sets html[data-intro] before first paint. */
+.intro {
+  --u: min(1.5px, 0.26vmin); --clay: #FFFFFF;
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; cursor: pointer;
+  background: radial-gradient(120% 80% at 50% 42%, var(--surface), var(--surface-2));
+  clip-path: inset(0 0 0 0);
+  animation: intro-out .6s cubic-bezier(.7, 0, .2, 1) 2.2s forwards;
+}
+[data-theme="dark"] .intro { --clay: #2B2F3C; }
+html:not([data-intro="play"]) .intro { display: none; }
+html[data-intro="play"] { overflow: hidden; }
+.intro--skip { animation: intro-out .35s cubic-bezier(.7, 0, .2, 1) forwards; }
+@keyframes intro-out { to { clip-path: inset(0 0 100% 0); } }
+
+.intro-stage { display: grid; justify-items: center; gap: calc(var(--u) * 40); perspective: 1400px; }
+.intro-scene { position: relative; width: calc(var(--u) * 340); height: calc(var(--u) * 280); transform-style: preserve-3d; transform: rotateX(-26deg) rotateY(-36deg); translate: calc(var(--u) * 26) 0; /* the camera angle pulls the stack left */ }
+.ib {
+  --s: calc(var(--u) * var(--size));
+  --to: translate3d(calc(var(--u) * var(--x)), calc(var(--u) * var(--y)), calc(var(--u) * var(--z)));
+  position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  transform-style: preserve-3d; transform: var(--to);
+  animation: ib-drop .85s cubic-bezier(.3, 1.3, .55, 1) var(--d) both;
+}
+@keyframes ib-drop {
+  /* no opacity here: opacity below 1 flattens the cube's faces into one plane */
+  from { transform: translate3d(calc(var(--u) * var(--x)), calc(var(--u) * var(--y) - 90vh), calc(var(--u) * var(--z))) rotateX(80deg) rotateZ(-45deg); }
+  to { transform: var(--to); }
+}
+/* six faces of a soft clay cube; light from the top left */
+.ib i { position: absolute; inset: 0; border-radius: 24%; background: var(--clay); box-shadow: inset 0 0 0 1px rgb(22 26 46 / .05); }
+.ib i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.ib i:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.84); }
+.ib i:nth-child(3) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.94); }
+.ib i:nth-child(4) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(1.04); }
+.ib i:nth-child(5) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.7); }
+.ib i:nth-child(6) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); filter: brightness(.8); }
+.ib--accent { --clay: var(--accent); }
+.ib--accent i:nth-child(1) { border-bottom-left-radius: 0; }
+/* the mark's dimple pops in once the accent block has landed */
+.ib--accent i:nth-child(1)::after {
+  content: ""; position: absolute; left: 62%; top: 37%; width: 28%; height: 28%; translate: -50% -50%; border-radius: 999px;
+  background: var(--surface); box-shadow: inset 3px 3px 8px rgb(0 0 0 / .3);
+  animation: ib-dimple .45s cubic-bezier(.3, 1.6, .5, 1) 1.4s both;
+}
+@keyframes ib-dimple { from { scale: 0; } }
+.intro-shadow {
+  position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 330); height: calc(var(--u) * 110); translate: -50% calc(var(--u) * 80);
+  transform: rotateX(90deg); border-radius: 50%; background: radial-gradient(closest-side, rgb(22 26 46 / .18), transparent);
+  animation: ib-shadow .9s ease-out .2s both;
+}
+@keyframes ib-shadow { from { opacity: 0; scale: .4; } }
+.intro-logo {
+  display: block; width: calc(var(--u) * 210); height: calc(var(--u) * 48); background: var(--ink);
+  mask: url(/brand/logo.svg) no-repeat center / contain; -webkit-mask: url(/brand/logo.svg) no-repeat center / contain;
+  animation: intro-rise .6s cubic-bezier(.2, .7, .2, 1) 1.5s both;
+}
+@keyframes intro-rise { from { opacity: 0; translate: 0 14px; } }
+.intro-hint { position: absolute; bottom: 2rem; font-size: .8125rem; color: var(--ink-muted); animation: intro-rise .5s ease-out .8s both; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
 /* Skip link: hidden until focused from the keyboard */
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 200; padding: .75rem 1rem; border-radius: 12px; background: var(--accent); color: var(--accent-ink); transition: top .2s; }
 .skip-link:focus { top: 1rem; }
