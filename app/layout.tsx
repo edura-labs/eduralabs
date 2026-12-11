@@ -38,6 +38,7 @@ const jsonLd = {
       email: site.contact.email,
       contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.contact.email, availableLanguage: ["English"] },
       founder: { "@type": "Person", name: "Gideon Chukwuoma", jobTitle: "Founder and CEO", url: "https://gideonchukwuoma.com" },
+      sameAs: [site.footer.linkedin],
       knowsAbout: ["Software engineering", "Web applications", "Mobile applications", "Product design", "Artificial intelligence"],
     },
     { "@type": "WebSite", "@id": `${url}/#website`, name, url: `${url}/`, publisher: { "@id": `${url}/#organization` } },
