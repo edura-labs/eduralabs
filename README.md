@@ -2,7 +2,7 @@
 
 Marketing site for **Eduralabs**, a remote-first software studio that designs and builds web apps, mobile apps and AI features for companies anywhere.
 
-Six pages, all statically prerendered. Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Lenis + GSAP for scroll, React Three Fiber for the hero's 3D. Deployed on Vercel.
+All public routes are statically prerendered. Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Lenis + GSAP for scroll, React Three Fiber for the hero's 3D. Deployed on Vercel.
 
 ## Run it
 
@@ -18,7 +18,7 @@ npm run lint && npm run build
 | What | File |
 |---|---|
 | Home copy, nav links, footer, world-band cities | `content/site.ts` |
-| About, Launchpad, Contact and Work page copy, form options | `content/pages.ts` |
+| About, Launchpad, Contact, Work and Privacy page copy, form options | `content/pages.ts` |
 | Case studies (one entry per project) and their screenshots | `content/work.ts`, `public/work/<slug>/` |
 | Colours, shadows, radii, fonts (light and dark) | `docs/tokens.css`, explained in `docs/brand.md` |
 | Shared chrome on every page: nav, footer, motion, scroll line, cursor, back to top | `app/layout.tsx` |
@@ -36,6 +36,9 @@ npm run lint && npm run build
 | `/about` | Vision and mission, core values, how we work, the CEO last |
 | `/launchpad` | Programme page with its own deep band: requirements, who it's for, what you get, steps, FAQ, application form |
 | `/contact` | Brief form with what happens next beside it |
+| `/privacy` | Website privacy policy, linked from the footer and both forms |
+
+Work cards use the lead screenshot in each project's `shots` array. Case studies show the cover and additional captures in browser and phone frames. In-progress projects can show snapshots, with the staging address omitted from the project data.
 
 Shared on every page:
 - **Nav** (`components/nav.tsx`): a glass pill whose links roll letter by letter on hover, as on gideonchukwuoma.com. The current page is marked, and phones get a full-screen menu.

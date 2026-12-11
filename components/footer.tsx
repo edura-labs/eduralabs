@@ -24,6 +24,7 @@ export default function Footer() {
           <ul className="mt-4 grid gap-2">
             <li><a href={footer.linkedin} target="_blank" rel="noopener" className="hover:text-accent">LinkedIn ↗</a></li>
             <li><Link href="/launchpad" className="hover:text-accent">Apply to Launchpad</Link></li>
+            <li><Link href={footer.privacy.href} className="inline-flex min-h-11 items-center hover:text-accent">{footer.privacy.label}</Link></li>
           </ul>
           <p className="mt-8 text-sm text-muted">© Eduralabs · Remote-first, worldwide</p>
         </div>

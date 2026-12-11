@@ -3,18 +3,9 @@
 Whoever picks this up (Codex or Claude) starts here. When you finish an item, tick it off, add notes, and commit.
 
 ## Where we are
-- `main` is the live single-page site.
-- Branch **`wip/multipage-site`** turns it into a multi-page site and applies the owner's latest fix list. Work there, and merge to `main` only when every item below is done and `npm run build` passes.
-
-## Done on the branch (in the code, not yet visually tested)
-- [x] Hero 3D blocks are bigger, sit further right on desktop and centred on phones (`hero-scene.tsx`, `hero.tsx`).
-- [x] Case-study data for 5 projects in `content/work.ts`: AltiorCRM, Elina Academy, Western Pacific, Wisperia, and Altior Logistics (in progress).
-- [x] Page copy in `content/pages.ts`: About (vision, mission, values, CEO), Launchpad (requirements, offers, steps, FAQ, form copy), Contact (enquiry kinds with their email subject prefixes), Work.
-- [x] Wisperia screenshots in `public/work/wisperia/` (960×2086 webp).
-- [x] `components/nav.tsx`: glass pill, letter-roll tabs, pointer light, `aria-current` from the pathname, and a full-screen phone menu.
-- [x] `components/footer.tsx` and `components/ui.tsx`, the shared building blocks.
-- [x] `components/scroll-line.tsx` rewritten as a weaving SVG path, with one swing per `<section>` of `<main>`.
-- [x] `components/motion.tsx` re-attaches on every route change. `data-tilt` cards now lift their `data-depth` children.
+- The multi-page site is **live** on eduralabs.com. `main` has `b3eebf6`, merged through PR #2 on 11 Dec 2026.
+- Keep working on the branch **`wip/multipage-site`**. Update it from `main` first: `git pull origin main`.
+- When an item below is finished, built and checked, open a pull request into `main`. Merging that PR deploys it.
 
 ## Incident, 11 Dec 2026
 PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (54cdb31). Vercel deployed it and the live page went blank. Fix: Instant Rollback in Vercel, then merge the finished branch. Rule added to AGENTS.md: merging into `main` deploys.
@@ -28,10 +19,8 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 - [x] README rewritten for the multi-page structure.
 
 ## To do, in order
-5. **Real snapshots** of altiorcrm.com, elinaacademy.com and westernpacificsolutionslimited.com. (Altior Logistics done: an 800×500 hero snapshot in `public/work/altior-logistics/`. Per Gideon it is shown in progress, with no link to staging.)
-   - Desktop at 1440×900 and phone at 390×844, saved as webp in `public/work/<slug>/`, then added to that project's `shots` in `content/work.ts`. Desktop shots show in a browser frame, phone shots in a phone frame.
-   - **Blocked:** Claude's network can't reach these sites. Gideon has been asked to allow the 4 domains in claude.ai Settings → Capabilities. If you can browse, capture them with Playwright.
-   - Snapshots can be taken through the built-in browser on Gideon's Mac: its screenshots save as files at 800px wide.
+5. [x] **Real snapshots.** AltiorCRM, Elina Academy and Western Pacific have desktop hero covers and additional desktop and mobile screenshots. Wisperia uses its Google Play listing as the cover and retains its app screens. Altior Logistics retains its hero, adds two marketing-page snapshots, and remains in progress without a staging link.
+   - The shared scroll line uses the content height and case-study links target the top of the destination. The site privacy policy is linked in the footer and both forms.
 6. **Page-speed pass.**
    - Only the hero is `priority`; check that every other `next/image` lazy-loads.
    - The 3D hero is already lazy (`dynamic`, no SSR) with the fallback shown first. Check that nothing above the fold starts at `opacity: 0` before JS runs; `data-reveal` only applies below the fold.
