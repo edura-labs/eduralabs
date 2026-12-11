@@ -101,7 +101,7 @@ export function Cover({ p, seed }: { p: Project; seed: number }) {
 /** A project card linking to its case study. Every card leans toward the pointer (data-tilt). */
 export function ProjectCard({ p, i }: { p: Project; i: number }) {
   return (
-    <Link href={`/work/${p.slug}#top`} data-tilt data-spotlight className="card group block p-3 md:p-4" data-reveal>
+    <Link href={`/work/${p.slug}#case-study-top`} data-tilt data-spotlight className="card group block p-3 md:p-4" data-reveal>
       <Cover p={p} seed={i} />
       <div className="flex items-start justify-between gap-6 px-3 pb-3 pt-6 md:px-4">
         <div>

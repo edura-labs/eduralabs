@@ -29,7 +29,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <>
-      <section className="grid-bg relative overflow-hidden px-6 pb-16 pt-36 md:px-10 md:pt-44">
+      <section id="case-study-top" className="grid-bg relative overflow-hidden px-6 pb-16 pt-36 md:px-10 md:pt-44">
         <div className="mx-auto max-w-7xl">
           <Link href="/work" className="text-sm font-medium text-muted hover:text-accent">← All work</Link>
           <p className="label mt-8 flex items-center gap-2.5"><span className="dot" />{p.name} · {p.sector}</p>
@@ -91,7 +91,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-32 md:px-10">
-        <Link href={`/work/${next.slug}#top`} data-tilt data-spotlight className="card card-3d group flex flex-wrap items-center justify-between gap-6 p-8 md:p-12">
+        <Link href={`/work/${next.slug}#case-study-top`} data-tilt data-spotlight className="card card-3d group flex flex-wrap items-center justify-between gap-6 p-8 md:p-12">
           <div data-depth>
             <p className="text-sm text-muted">Next case study</p>
             <p className="display mt-2 text-[2rem] md:text-[3rem]">{next.name}</p>
