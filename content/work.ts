@@ -1,5 +1,6 @@
 // Case studies. One entry per project; /work and /work/[slug] render from this list.
 // Shots live in public/work/<slug>/ (webp). An empty `shots` shows the brand tile art instead.
+// Leave `url` out for anything not public yet: no visit link is rendered without it.
 
 export type Shot = { src: string; alt: string; kind: "desktop" | "mobile"; w: number; h: number };
 export type Step = { title: string; body: string[] };
@@ -227,15 +228,16 @@ export const projects: Project[] = [
     status: "in-progress",
     kind: "client",
     sector: "Logistics software",
-    url: "https://staging.altiorlogistics.com",
-    urlLabel: "Visit staging",
+    // in progress: shown here, but no link to the staging site (not public yet)
     headline: { before: "Logistics operations, ", emphasis: "in one place", after: "." },
     summary:
       "An operating platform for logistics organisations, delivery teams, agents and vendors, in development for Altior Essentials. Not launched yet.",
     client: "Altior Essentials",
     role: ["Product development"],
     platforms: ["Web"],
-    shots: [],
+    shots: [
+      { src: "/work/altior-logistics/home-hero.webp", alt: "Altior Logistics home page: run every delivery from one connected platform", kind: "desktop", w: 800, h: 500 },
+    ],
     steps: [
       {
         title: "Problem",
