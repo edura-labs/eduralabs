@@ -30,7 +30,7 @@ npm run lint && npm run build
 
 | Route | What's on it |
 |---|---|
-| `/` | Hero (typewriter, 3D blocks), statement, practices, featured work, process, Launchpad and About teasers, world band |
+| `/` | Hero (typewriter, 3D blocks), statement, practices, featured work, process, Launchpad teaser, studio overview linking to About, world band |
 | `/work` | Live projects, then an "In progress" section |
 | `/work/[slug]` | Case study: headline, spec, visit link, screenshots, story, next project. One page per entry in `content/work.ts` |
 | `/about` | Vision and mission, core values, how we work, the CEO last |
