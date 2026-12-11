@@ -43,7 +43,7 @@ Work cards use the lead screenshot in each project's `shots` array. Case studies
 Shared on every page:
 - **Nav** (`components/nav.tsx`): a glass pill whose links roll letter by letter on hover, as on gideonchukwuoma.com. The current page is marked, and phones get a full-screen menu.
 - **Scroll path** (`scroll-line.tsx`): a dotted line that swings from one side to the other, once per section. It sits behind the content and fades in the middle, so it reads as passing behind. It lights up as you scroll.
-- **Footer** with the "eduralabs" wordmark, a back-to-top button and the custom cursor (mouse and trackpad only).
+- **Footer** with the "eduralabs" wordmark, a back-to-top button and the custom cursor with a softly pulsing glow (mouse and trackpad only, disabled with reduced motion).
 
 ## Forms
 
