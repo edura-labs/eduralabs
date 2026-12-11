@@ -34,6 +34,11 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
   - Test a real form send once the Web3Forms key is set on Vercel. Check the email subject for each kind and for Launchpad.
   - Then merge `wip/multipage-site` into `main`.
 
+## Hero 3D on phones (12 Dec 2026, done by Claude)
+
+- [x] Removed the `hardwareConcurrency <= 2` gate. iOS WebKit reports 2 cores on every iPhone and Brave randomises the value, so most phones got the static picture. `HeroScene` now has a `PerfProbe` that averages 60 frames and calls `onSlow` under about 28 fps; only then does the hero swap to the fallback.
+- Don't gate features on `navigator.hardwareConcurrency` or `deviceMemory`: phone browsers clamp or fake both.
+
 ## Known nits (low priority)
 
 - On phones the scroll line's horizontal swings cross text faintly. If it looks busy, swing narrower on screens under 768px.
