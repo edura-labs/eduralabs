@@ -41,6 +41,9 @@ npm run lint && npm run build
 Work cards use the lead screenshot in each project's `shots` array. Case studies show the cover and additional captures in browser and phone frames. In-progress projects can show snapshots, with the staging address omitted from the project data.
 
 Shared on every page:
+- **Intro** (`components/intro.tsx`): three clay blocks drop in and stack into the Eduralabs mark, the wordmark rises, and the screen wipes up (about 2.8s). It uses CSS 3D, not WebGL, so it shows on the first paint.
+  - It plays once per visit, on whichever page the visitor lands on. A script in `<head>` sets `html[data-intro]` from `sessionStorage` before paint, so it doesn't replay on page changes or reloads.
+  - It's skipped under reduced motion. A click, tap or Escape skips it, and a 6s safety timer hands the page back if anything goes wrong.
 - **Nav** (`components/nav.tsx`): a glass pill whose links roll letter by letter on hover, as on gideonchukwuoma.com. The current page is marked, and phones get a full-screen menu.
 - **Scroll path** (`scroll-line.tsx`): a dotted line that swings from one side to the other, once per section. It sits behind the content and fades in the middle, so it reads as passing behind. It lights up as you scroll.
 - **Footer** with the "eduralabs" wordmark, a back-to-top button and the custom cursor with a softly pulsing glow (mouse and trackpad only, disabled with reduced motion).
