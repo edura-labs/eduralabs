@@ -21,7 +21,7 @@ export default function Motion() {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ anchors: { offset: -72 } });
+    const lenis = new Lenis({ anchors: { offset: -72 }, stopInertiaOnNavigate: true });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
