@@ -40,6 +40,11 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 - [ ] Gideon: verify eduralabs.com in Google Search Console (Domain property, DNS TXT record on Hostinger), then submit the sitemap and request indexing for `/`.
 - [x] The LinkedIn company page exists (confirmed by Gideon) and is now in `sameAs` in the layout's JSON-LD.
 
+## Intro animation (11 Dec 2026, done by Claude)
+- [x] `components/intro.tsx` and the `.intro` / `.ib` styles in `app/globals.css`: building blocks stack into the mark, once per visit (sessionStorage), with skip and reduced-motion support.
+- Note: don't animate `opacity` on `.ib`. Opacity below 1 flattens the cube faces into one plane and the blocks turn grey.
+- To make it play once ever instead of once per visit, change `sessionStorage` to `localStorage` in `introScript`.
+
 ## Open questions for Gideon
 - Should commits be authored by "Eduralabs <hello@eduralabs.com>" (used so far) or by his own name?
 - Confirm that Elina Academy's role includes "Brand identity", and that Altior Logistics' role is "Product development".
