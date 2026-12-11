@@ -47,7 +47,7 @@ export default function Hero() {
   return (
     <section ref={wrap} className="relative md:h-[170svh]" aria-label="Introduction">
       <div className="flex flex-col overflow-hidden md:sticky md:top-0 md:h-svh md:flex-row md:items-center">
-        <div className="relative order-2 h-[46svh] md:absolute md:inset-y-0 md:left-[38%] md:right-0 md:order-none md:h-auto" aria-hidden>
+        <div className="relative order-2 h-[58svh] md:absolute md:inset-y-0 md:left-[30%] md:right-0 md:order-none md:h-auto" aria-hidden>
           {use3D ? <HeroScene progress={progress} {...colors} /> : <Fallback {...colors} />}
         </div>
         <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 md:px-10 md:pt-24">
