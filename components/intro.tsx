@@ -31,19 +31,13 @@ export default function Intro() {
     const root = document.documentElement;
     const node = el.current;
     if (root.dataset.intro !== "play" || !node) return;
-    const done = () => { root.dataset.intro = "done"; };
-    const skip = () => node.classList.add("intro--skip");
-    const onEnd = (e: AnimationEvent) => e.target === node && done();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && skip();
     // smooth scrolling ignores overflow: hidden, so hold the wheel and touch scroll while it plays
     const hold = (e: Event) => e.preventDefault();
-    node.addEventListener("animationend", onEnd);
-    node.addEventListener("click", skip);
-    addEventListener("keydown", onKey);
-    addEventListener("wheel", hold, { passive: false });
-    addEventListener("touchmove", hold, { passive: false });
-    const safety = setTimeout(done, 6000); // never leave the page covered, even if an animation event is missed
-    return () => {
+    const skip = () => node.classList.add("intro--skip");
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && skip();
+    // release everything the moment the intro ends, however it ends: the component stays mounted,
+    // so cleanup alone would leave touch scrolling blocked until a reload
+    const release = () => {
       node.removeEventListener("animationend", onEnd);
       node.removeEventListener("click", skip);
       removeEventListener("keydown", onKey);
@@ -51,6 +45,15 @@ export default function Intro() {
       removeEventListener("touchmove", hold);
       clearTimeout(safety);
     };
+    const done = () => { root.dataset.intro = "done"; release(); };
+    const onEnd = (e: AnimationEvent) => e.target === node && done();
+    node.addEventListener("animationend", onEnd);
+    node.addEventListener("click", skip);
+    addEventListener("keydown", onKey);
+    addEventListener("wheel", hold, { passive: false });
+    addEventListener("touchmove", hold, { passive: false });
+    const safety = setTimeout(done, 6000); // never leave the page covered, even if an animation event is missed
+    return release;
   }, []);
 
   return (
