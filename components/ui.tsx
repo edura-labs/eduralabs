@@ -61,34 +61,34 @@ export function Tiles({ seed }: { seed: number }) {
 }
 
 /** A screenshot in a device frame: a browser window for desktop shots, a phone for mobile ones. */
-export function Frame({ shot, priority = false, className = "" }: { shot: Shot; priority?: boolean; className?: string }) {
+export function Frame({ shot, className = "" }: { shot: Shot; className?: string }) {
   if (shot.kind === "mobile") {
     return (
       <div className={`phone ${className}`}>
-        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 768px) 280px, 60vw" priority={priority} className="block h-auto w-full rounded-[1.6rem]" />
+        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 768px) 280px, 60vw" className="block h-auto w-full rounded-[1.6rem]" />
       </div>
     );
   }
   return (
     <div className={`browser ${className}`}>
       <div className="browser-bar" aria-hidden><span /><span /><span /></div>
-      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 900px, 95vw" priority={priority} className="block h-auto w-full" />
+      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(min-width: 1024px) 900px, 95vw" className="block h-auto w-full" />
     </div>
   );
 }
 
 /** The picture for a project card: up to three phones fanned out, one browser window, or brand tiles. */
-export function Cover({ p, seed, priority = false }: { p: Project; seed: number; priority?: boolean }) {
+export function Cover({ p, seed }: { p: Project; seed: number }) {
   const mobile = p.shots.filter((s) => s.kind === "mobile").slice(0, 3);
-  const desk = p.shots.find((s) => s.kind === "desktop");
+  const desk = p.shots[0]?.kind === "desktop" ? p.shots[0] : undefined;
   return (
     <div className="cover relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
       {desk ? (
-        <div data-depth className="absolute inset-x-[7%] top-[10%]"><Frame shot={desk} priority={priority} /></div>
+        <div data-depth className="absolute inset-x-[7%] top-[10%]"><Frame shot={desk} /></div>
       ) : mobile.length ? (
         <div className="absolute inset-0 flex items-start justify-center gap-[4%] pt-[9%]">
           {mobile.map((s, i) => (
-            <div key={s.src} data-depth className="w-[27%]" style={{ marginTop: `${[8, 0, 8][i]}%` }}><Frame shot={s} priority={priority && i === 1} /></div>
+            <div key={s.src} data-depth className="w-[27%]" style={{ marginTop: `${[8, 0, 8][i]}%` }}><Frame shot={s} /></div>
           ))}
         </div>
       ) : (
@@ -101,7 +101,7 @@ export function Cover({ p, seed, priority = false }: { p: Project; seed: number;
 /** A project card linking to its case study. Every card leans toward the pointer (data-tilt). */
 export function ProjectCard({ p, i }: { p: Project; i: number }) {
   return (
-    <Link href={`/work/${p.slug}`} data-tilt data-spotlight className="card group block p-3 md:p-4" data-reveal>
+    <Link href={`/work/${p.slug}#top`} data-tilt data-spotlight className="card group block p-3 md:p-4" data-reveal>
       <Cover p={p} seed={i} />
       <div className="flex items-start justify-between gap-6 px-3 pb-3 pt-6 md:px-4">
         <div>

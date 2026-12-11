@@ -46,7 +46,11 @@ export const projects: Project[] = [
     client: "Altior Essentials",
     role: ["Feature development", "Maintenance and support"],
     platforms: ["Web"],
-    shots: [],
+    shots: [
+      { src: "/work/altiorcrm/hero-desktop.webp", alt: "AltiorCRM home page for African e-commerce sellers", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/altiorcrm/about-desktop.webp", alt: "AltiorCRM about page", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/altiorcrm/hero-mobile.webp", alt: "AltiorCRM home page on a phone", kind: "mobile", w: 390, h: 844 },
+    ],
     steps: [
       {
         title: "Problem",
@@ -90,7 +94,11 @@ export const projects: Project[] = [
     role: ["Website design", "Website build", "Brand identity"],
     platforms: ["Web"],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "Lenis", "Web3Forms"],
-    shots: [],
+    shots: [
+      { src: "/work/elina-academy/hero-desktop.webp", alt: "Elina Academy home page with Hausa and Igbo greetings", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/elina-academy/details-desktop.webp", alt: "Elina Academy’s Hausa and Igbo course introductions", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/elina-academy/hero-mobile.webp", alt: "Elina Academy home page on a phone", kind: "mobile", w: 390, h: 844 },
+    ],
     steps: [
       {
         title: "Problem",
@@ -140,7 +148,11 @@ export const projects: Project[] = [
     client: "Western Pacific Solutions Limited",
     role: ["Website design", "Website build"],
     platforms: ["Web"],
-    shots: [],
+    shots: [
+      { src: "/work/western-pacific/hero-desktop.webp", alt: "Western Pacific Solutions home page and service categories", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/western-pacific/details-desktop.webp", alt: "Western Pacific Solutions company profile", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/western-pacific/hero-mobile.webp", alt: "Western Pacific Solutions service categories on a phone", kind: "mobile", w: 390, h: 844 },
+    ],
     steps: [
       {
         title: "Problem",
@@ -180,6 +192,7 @@ export const projects: Project[] = [
     platforms: ["Android", "iOS"],
     stack: ["Flutter", "Riverpod", "GoRouter", "Isar", "Dio"],
     shots: [
+      { src: "/work/wisperia/hero-desktop.webp", alt: "Wisperia’s Google Play listing and app previews", kind: "desktop", w: 1440, h: 900 },
       wisperiaShot("02_home.webp", "Wisperia home screen with the daily quote"),
       wisperiaShot("03_discover.webp", "Discover grid with search and category tags"),
       wisperiaShot("04_sort_filter.webp", "Sorting and category filters"),
@@ -237,6 +250,8 @@ export const projects: Project[] = [
     platforms: ["Web"],
     shots: [
       { src: "/work/altior-logistics/home-hero.webp", alt: "Altior Logistics home page: run every delivery from one connected platform", kind: "desktop", w: 800, h: 500 },
+      { src: "/work/altior-logistics/details-desktop.webp", alt: "Altior Logistics public overview of orders and delivery workflows", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/altior-logistics/hero-mobile.webp", alt: "Altior Logistics public home page on a phone", kind: "mobile", w: 390, h: 844 },
     ],
     steps: [
       {

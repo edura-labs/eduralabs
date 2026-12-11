@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import site from "@/content/site";
 import pages from "@/content/pages";
 
@@ -142,6 +143,7 @@ export default function ContactForm({ variant = "contact" }: { variant?: "contac
           </p>
         )}
       </div>
+      <Link href={site.footer.privacy.href} className="inline-flex min-h-11 items-center justify-self-start text-sm text-accent underline underline-offset-4">{pages.privacy.formLink}</Link>
     </form>
   );
 }
