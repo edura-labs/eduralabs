@@ -9,6 +9,7 @@ import Motion from "@/components/motion";
 import ScrollLine from "@/components/scroll-line";
 import ScrollTop from "@/components/scroll-top";
 import Cursor from "@/components/cursor";
+import Intro, { introScript } from "@/components/intro";
 import "./globals.css";
 
 const display = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"], weight: ["500", "600"] });
@@ -59,8 +60,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="light" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body>
+        <Intro />
         <a href="#main" className="skip-link">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <Suspense><Motion /></Suspense>
