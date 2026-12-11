@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/ui";
 import { pages } from "@/content/pages";
-import { site } from "@/content/site";
+import { site, pageMeta } from "@/content/site";
 
 const { privacy } = pages;
 
-export const metadata: Metadata = {
-  title: privacy.title,
-  description: privacy.intro,
-};
+export const metadata: Metadata = pageMeta("/privacy", privacy.title, privacy.intro);
 
 export default function PrivacyPage() {
   return (

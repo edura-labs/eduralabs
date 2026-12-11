@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import pages from "@/content/pages";
-import site from "@/content/site";
+import site, { pageMeta } from "@/content/site";
 import ContactForm from "@/components/contact-form";
 
 const { contact: c } = pages;
 
-export const metadata: Metadata = { title: "Contact", description: c.sub };
+export const metadata: Metadata = pageMeta("/contact", "Start a project", "Tell us about your web, mobile or AI product. Share a short brief and the Eduralabs team will reply by email.");
 
 // Layout from nexahub-alpha.vercel.app/contact: what happens next on the left, the brief on the right.
 export default function ContactPage() {

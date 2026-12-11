@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import pages from "@/content/pages";
-import site from "@/content/site";
+import site, { pageMeta } from "@/content/site";
 import { PageHead, SectionHead } from "@/components/ui";
 
 const { about } = pages;
 
-export const metadata: Metadata = { title: "About", description: about.intro };
+export const metadata: Metadata = pageMeta("/about", "About Eduralabs: vision, mission and values", about.intro);
 
 // Order set by the owner: vision and mission open the page, the CEO closes it.
 export default function AboutPage() {

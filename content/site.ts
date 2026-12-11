@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 // Eduralabs site copy. Source of truth: docs/brief.md.
 // No invented stats, client counts, years, awards or testimonials.
 
@@ -144,10 +146,31 @@ const site = {
   },
 
   meta: {
+    url: "https://eduralabs.com",
+    name: "Eduralabs",
     title: "Eduralabs: Software studio for web, mobile and AI",
     description: "Eduralabs designs and builds web apps, mobile apps and AI features for companies anywhere. A remote-first team. Start a project today.",
   },
 } as const;
 
-export { site };
+/**
+ * Search and share metadata for one page: title, description, canonical URL, and Open Graph and
+ * X cards pointing at that page (not the home page). Titles get " · Eduralabs" from the layout
+ * template unless they already name Eduralabs. `index: false` keeps a page out of search results.
+ */
+function pageMeta(path: string, title: string, description: string, { index = true } = {}): Metadata {
+  const full = title.includes(site.meta.name) ? title : `${title} · ${site.meta.name}`;
+  // page-level openGraph replaces the layout's, so the share image (app/opengraph-image.tsx) is named again
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.meta.title }];
+  return {
+    title: full === title ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title: full, description, url: path, siteName: site.meta.name, type: "website", images },
+    twitter: { card: "summary_large_image", title: full, description, images },
+    ...(index ? {} : { robots: { index: false, follow: true } }),
+  };
+}
+
+export { site, pageMeta };
 export default site;
