@@ -15,7 +15,7 @@ export default function Home() {
 
       {/* Statement */}
       <section className="mx-auto max-w-5xl px-6 py-32 md:px-10 md:py-48">
-        <p className="display text-[2rem] leading-[1.12] md:text-[3.5rem]">
+        <p data-speed="0.18" className="display text-[2rem] leading-[1.12] md:text-[3.5rem]">
           {statement.lines.map((l) => <span key={l} data-line className="block">{l}</span>)}
         </p>
       </section>

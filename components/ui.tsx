@@ -45,7 +45,7 @@ export function List({ title, items }: { title: string; items: readonly string[]
 export function Tiles({ seed }: { seed: number }) {
   const accentAt = seed % 3;
   return (
-    <div aria-hidden className="absolute inset-0">
+    <div aria-hidden data-speed="0.18" className="absolute inset-0">
       {[0, 1, 2].map((k) => (
         <div
           key={k}
@@ -84,9 +84,11 @@ export function Cover({ p, seed }: { p: Project; seed: number }) {
   return (
     <div className="cover relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
       {desk ? (
-        <div data-depth className="absolute inset-x-[7%] top-[10%]"><Frame shot={desk} /></div>
+        <div data-speed="0.22" className="absolute inset-x-[7%] top-[10%]">
+          <div data-depth><Frame shot={desk} /></div>
+        </div>
       ) : mobile.length ? (
-        <div className="absolute inset-0 flex items-start justify-center gap-[4%] pt-[9%]">
+        <div data-speed="0.22" className="absolute inset-0 flex items-start justify-center gap-[4%] pt-[9%]">
           {mobile.map((s, i) => (
             <div key={s.src} data-depth className="w-[27%]" style={{ marginTop: `${[8, 0, 8][i]}%` }}><Frame shot={s} /></div>
           ))}

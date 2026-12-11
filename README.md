@@ -54,6 +54,7 @@ There is one form component (`components/contact-form.tsx`), laid out like nexah
 ## Motion rules
 
 - All scroll motion runs from `components/motion.tsx` through data attributes: `data-speed` (parallax), `data-reveal` (fade up once), `data-line` (statement lines).
+- Parallax follows scroll position on the home statement, project covers, About portrait, Launchpad artwork and world map. Travel scales down on narrow screens.
 - Pointer interactions, mouse and trackpad only, use the same file: `data-spotlight` (a soft accent light follows the pointer across a card), `data-tilt` (cards lean toward the pointer, and their `data-depth` layers rise), `data-magnetic` (main buttons drift toward the pointer).
 - Every effect has a reduced-motion answer: no smooth scroll, a static hero, the typewriter's first line, a still map, the system cursor.
 - The theme switch (`components/theme.tsx`) uses the View Transitions API: the old page sinks back while the new theme spreads from the switch. Browsers without it switch instantly.
