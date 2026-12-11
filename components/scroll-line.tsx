@@ -24,7 +24,8 @@ export default function ScrollLine() {
     const main = svg.current?.parentElement;
     if (!main) return;
     const build = () => {
-      const w = main.clientWidth, h = main.scrollHeight;
+      // Measure the layout box so the previous SVG cannot extend its own height.
+      const w = main.clientWidth, h = main.clientHeight;
       const edge = Math.max(10, Math.min(40, (w - 1280) / 2 + 24));
       const base = main.getBoundingClientRect().top;
       const secs = Array.from(main.children).filter((c) => c.tagName === "SECTION");

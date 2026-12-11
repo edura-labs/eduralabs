@@ -113,7 +113,7 @@ html.has-cursor .cur-dot[data-on], html.has-cursor .cur-ring[data-on] { opacity:
 
 /* Scroll line (components/scroll-line.tsx): dotted, behind everything, fading as it crosses the middle */
 .scroll-line {
-  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; color: var(--line-strong);
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: hidden; color: var(--line-strong);
   mask-image: linear-gradient(to right, #000 0%, #000 14%, rgb(0 0 0 / .14) 38%, rgb(0 0 0 / .14) 62%, #000 86%, #000 100%);
 }
 .sl-dim, .sl-lit { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 9; }

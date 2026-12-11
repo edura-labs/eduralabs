@@ -1,4 +1,4 @@
-// Copy for the About, Launchpad, Contact and Work pages. Source of truth: docs/brief.md.
+// Copy for the About, Launchpad, Contact, Privacy and Work pages.
 // No invented stats, client counts, years, awards or testimonials.
 
 const pages = {
@@ -107,6 +107,39 @@ const pages = {
       { name: "We reply", body: "A person on our team reads every brief and replies by email." },
       { name: "We plan it together", body: "A short call to agree scope, timeline and cost before any work starts." },
     ],
+  },
+
+  privacy: {
+    label: "Privacy",
+    title: "Privacy Policy",
+    intro: "This policy explains how Eduralabs handles information when you visit eduralabs.com, send an enquiry or apply to Eduralabs Launchpad.",
+    formLink: "Read our privacy policy",
+    sections: [
+      {
+        title: "Information you share",
+        body: "If you contact us, we receive the contact details you provide, your enquiry and any project information you choose to include. Launchpad applications may also include your institution, course, graduation year, degree class, portfolio link and application message.",
+      },
+      {
+        title: "How we use it",
+        body: "We use enquiries to reply and discuss your project or request. We use application details to assess eligibility, review your application and contact you about Launchpad.",
+      },
+      {
+        title: "Service providers",
+        body: "Vercel hosts this website and may process technical request data such as IP addresses to operate and secure it. Web3Forms processes website form submissions and delivers them to our inbox.",
+      },
+      {
+        title: "Theme preference",
+        body: "If you select a theme, the website saves that choice in your browser's local storage. You can clear it in your browser settings.",
+      },
+      {
+        title: "External links",
+        body: "Links to project websites and other services take you to sites whose own privacy policies apply.",
+      },
+    ],
+    contact: {
+      title: "Questions and requests",
+      body: "To ask about your information, request access or correction, or ask us to delete it, email",
+    },
   },
 
   work: {

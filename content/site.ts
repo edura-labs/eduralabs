@@ -142,6 +142,7 @@ const site = {
   footer: {
     tagline: "A software studio that builds products for companies.",
     linkedin: "https://www.linkedin.com/company/eduralabs/",
+    privacy: { label: "Privacy Policy", href: "/privacy" },
   },
 
   meta: {
