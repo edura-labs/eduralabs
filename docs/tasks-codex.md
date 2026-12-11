@@ -16,6 +16,9 @@ Whoever picks this up (Codex or Claude) starts here. When you finish an item, ti
 - [x] `components/scroll-line.tsx` rewritten as a weaving SVG path, with one swing per `<section>` of `<main>`.
 - [x] `components/motion.tsx` re-attaches on every route change. `data-tilt` cards now lift their `data-depth` children.
 
+## Incident, 11 Dec 2026
+PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (54cdb31). Vercel deployed it and the live page went blank. Fix: Instant Rollback in Vercel, then merge the finished branch. Rule added to AGENTS.md: merging into `main` deploys.
+
 ## Done (second pass)
 - [x] **1. Shared layout.** `app/layout.tsx` now holds the shared chrome; nav and CTA links point to routes.
 - [x] **2. CSS** for roll, glass nav, grid backdrop, scroll line, 3D cards, frames, select chevron, Launchpad and the brief form (all in `app/globals.css`).
@@ -25,10 +28,10 @@ Whoever picks this up (Codex or Claude) starts here. When you finish an item, ti
 - [x] README rewritten for the multi-page structure.
 
 ## To do, in order
-5. **Real snapshots** of altiorcrm.com, elinaacademy.com, westernpacificsolutionslimited.com and staging.altiorlogistics.com.
+5. **Real snapshots** of altiorcrm.com, elinaacademy.com and westernpacificsolutionslimited.com. (Altior Logistics done: an 800×500 hero snapshot in `public/work/altior-logistics/`. Per Gideon it is shown in progress, with no link to staging.)
    - Desktop at 1440×900 and phone at 390×844, saved as webp in `public/work/<slug>/`, then added to that project's `shots` in `content/work.ts`. Desktop shots show in a browser frame, phone shots in a phone frame.
    - **Blocked:** Claude's network can't reach these sites. Gideon has been asked to allow the 4 domains in claude.ai Settings → Capabilities. If you can browse, capture them with Playwright.
-   - **Altior Logistics needs Altior's written OK before it goes live.**
+   - Snapshots can be taken through the built-in browser on Gideon's Mac: its screenshots save as files at 800px wide.
 6. **Page-speed pass.**
    - Only the hero is `priority`; check that every other `next/image` lazy-loads.
    - The 3D hero is already lazy (`dynamic`, no SSR) with the fallback shown first. Check that nothing above the fold starts at `opacity: 0` before JS runs; `data-reveal` only applies below the fold.
