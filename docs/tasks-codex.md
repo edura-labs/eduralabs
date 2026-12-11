@@ -20,7 +20,7 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 
 ## To do, in order
 5. [x] **Real snapshots.** AltiorCRM, Elina Academy and Western Pacific have desktop hero covers and additional desktop and mobile screenshots. Wisperia uses its Google Play listing as the cover and retains its app screens. Altior Logistics retains its hero, adds two marketing-page snapshots, and remains in progress without a staging link.
-   - The shared scroll line uses the content height and case-study links target the top of the destination. The site privacy policy is linked in the footer and both forms.
+   - The shared scroll line uses the content height. Case-study links target the destination header, and Lenis cancels active scroll inertia on navigation. The site privacy policy is linked in the footer and both forms.
 6. **Page-speed pass.**
    - Only the hero is `priority`; check that every other `next/image` lazy-loads.
    - The 3D hero is already lazy (`dynamic`, no SSR) with the fallback shown first. Check that nothing above the fold starts at `opacity: 0` before JS runs; `data-reveal` only applies below the fold.

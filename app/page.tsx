@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import site from "@/content/site";
 import { projects } from "@/content/work";
@@ -83,22 +82,11 @@ export default function Home() {
       </section>
 
       {/* About teaser */}
-      <section id="about" className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-32 md:grid-cols-12 md:px-10">
-        <div className="md:col-span-7">
-          <p className="label">About</p>
-          <h2 className="display mt-4 text-[2.25rem] md:text-[4rem]" data-reveal>{about.headline}</h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted" data-reveal>{about.body}</p>
-          <Link href="/about" className="btn-secondary mt-8" data-magnetic>Our vision and values</Link>
-        </div>
-        <figure className="mx-auto w-full max-w-sm md:col-span-5" data-reveal>
-          <div data-speed="0.12" className="relative aspect-[4/5] overflow-hidden rounded-[31.25%] rounded-bl-none bg-[var(--surface-2)] shadow-[var(--shadow-soft)]">
-            <Image src={about.founder.photo} alt={`${about.founder.name}, ${about.founder.role} of Eduralabs`} fill sizes="(min-width: 768px) 384px, 90vw" className="object-cover object-top" />
-          </div>
-          <figcaption className="mt-5 flex items-center gap-3">
-            <span className="dot" />
-            <span><span className="font-medium">{about.founder.name}</span> <span className="text-muted">· {about.founder.role}</span></span>
-          </figcaption>
-        </figure>
+      <section id="about" className="mx-auto max-w-7xl px-6 py-32 md:px-10">
+        <p className="label">About</p>
+        <h2 className="display mt-4 text-[2.25rem] md:text-[4rem]" data-reveal>{about.headline}</h2>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted" data-reveal>{about.body}</p>
+        <Link href="/about" className="btn-secondary mt-8" data-magnetic>Our vision and values</Link>
       </section>
 
       <WorldCta />
