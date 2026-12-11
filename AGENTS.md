@@ -40,8 +40,13 @@ Before you change anything, read the following:
 - **Altior** (altiorcrm.com and staging.altiorlogistics.com): describe only what is visible on the public sites.
   - Never use Altior's contract, build spec, PDFs or internal documents. Never paste them into any tool.
   - Eduralabs' role on AltiorCRM is "Feature development" and "Maintenance and support" only. Altior owns the system.
+- **In-progress projects** (`status: "in-progress"`) are shown with a snapshot but get **no `url`**: never link to a staging site from the website.
 - **Wisperia** is Eduralabs' own product, built by the founder. It is not client work.
 - Never commit secrets. The Web3Forms key lives in `.env.local` and in Vercel as `NEXT_PUBLIC_WEB3FORMS_KEY`.
+
+## Deploying
+- **Merging into `main` deploys to production.** Vercel publishes every push to `main` to eduralabs.com. Merge only when the work is finished, built and checked. A half-built merge took the site down once (11 Dec 2026).
+- Never run `vercel --prod` yourself. Work on a branch; Vercel gives each branch a preview URL.
 
 ## Before you finish
 `npm run lint && npm run build`, then check the page at phone (375px), tablet (820px) and desktop (1440px) widths, in light and dark. Then commit, and update README.md if the structure changed.

@@ -51,8 +51,7 @@ export default function Nav() {
     return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerenter", enter); el.removeEventListener("pointerleave", leave); };
   }, []);
 
-  // close the sheet on navigation, Escape, or when the window grows past phone width
-  useEffect(() => setOpen(false), [path]);
+  // close the sheet on Escape or when the window grows past phone width (links close it on click)
   useEffect(() => {
     if (!open) return;
     document.documentElement.style.overflow = "hidden";
@@ -97,11 +96,11 @@ export default function Nav() {
           <ul className="mt-14 grid gap-2 px-7">
             {[{ href: "/", label: "Home" }, ...nav.links].map((l, i) => (
               <li key={l.href} className="menu-item" style={{ animationDelay: `${60 + i * 55}ms` }}>
-                <Link href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined} className="display block py-2 text-[2.75rem] aria-[current=page]:text-accent">{l.label}</Link>
+                <Link href={l.href} onClick={() => setOpen(false)} aria-current={isCurrent(l.href) ? "page" : undefined} className="display block py-2 text-[2.75rem] aria-[current=page]:text-accent">{l.label}</Link>
               </li>
             ))}
           </ul>
-          <Link href={nav.cta.href} className="btn-primary mx-7 mt-auto mb-10 justify-center">{nav.cta.label}</Link>
+          <Link href={nav.cta.href} onClick={() => setOpen(false)} className="btn-primary mx-7 mt-auto mb-10 justify-center">{nav.cta.label}</Link>
         </div>
       )}
     </header>

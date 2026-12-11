@@ -4,12 +4,12 @@
 const site = {
   nav: {
     links: [
-      { label: "Work", href: "#work" },
-      { label: "Services", href: "#practices" },
-      { label: "Launchpad", href: "#launchpad" },
-      { label: "About", href: "#about" },
+      { label: "Work", href: "/work" },
+      { label: "About", href: "/about" },
+      { label: "Launchpad", href: "/launchpad" },
+      { label: "Contact", href: "/contact" },
     ],
-    cta: { label: "Start a project", href: "#contact" },
+    cta: { label: "Start a project", href: "/contact" },
   },
 
   hero: {
@@ -26,8 +26,8 @@ const site = {
       "what comes next.",
     ],
     sub: "Eduralabs is a software studio. We design and build web apps, mobile apps and AI features for companies, wherever they are.",
-    primaryCta: { label: "Start a project", href: "#contact" },
-    secondaryCta: { label: "See our work", href: "#work" },
+    primaryCta: { label: "Start a project", href: "/contact" },
+    secondaryCta: { label: "See our work", href: "/work" },
   },
 
   statement: {
@@ -73,38 +73,7 @@ const site = {
 
   work: {
     intro: "Selected work. Real products, in use today.",
-    items: [
-      {
-        id: "altiorcrm",
-        name: "AltiorCRM",
-        url: "https://altiorcrm.com",
-        sector: "Commerce software",
-        year: null,
-        summary: "Altior Essentials' CRM for online sellers: sales, shipping, stock and staff oversight in one place. We maintain the platform and ship new features.",
-        role: ["Feature development", "Maintenance and support"],
-        quote: null,
-      },
-      {
-        id: "elina-academy",
-        name: "Elina Academy",
-        url: "https://elinaacademy.com",
-        sector: "Education",
-        year: null,
-        summary: "An online school for live Hausa and Igbo classes, in small groups or private lessons. Built for children and adults worldwide, especially diaspora families.",
-        role: ["Web design", "Website build"],
-        quote: null,
-      },
-      {
-        id: "western-pacific",
-        name: "Western Pacific Solutions Limited",
-        url: "https://westernpacificsolutionslimited.com",
-        sector: "Marine, oil & gas and engineering",
-        year: null,
-        summary: "A corporate site for a Port Harcourt and Lagos firm in marine support, oil and gas, construction, waste management and engineering design.",
-        role: ["Web design", "Website build"],
-        quote: null,
-      },
-    ],
+    all: { label: "See all work", href: "/work" },
   },
 
   process: {
@@ -132,7 +101,7 @@ const site = {
       "Code and design reviews",
       "Work you can show",
     ],
-    cta: { label: "Apply to Launchpad", href: "#contact" },
+    cta: { label: "Explore Launchpad", href: "/launchpad" },
   },
 
   about: {
@@ -147,7 +116,7 @@ const site = {
     eyebrow: "Remote-first · Working worldwide",
     headline: "Let's build what comes next, together.",
     sub: "One studio, every time zone. You work directly with the people designing and building your product.",
-    cta: { label: "Start a project", href: "#contact" },
+    cta: { label: "Start a project", href: "/contact" },
     cities: [
       { name: "Lagos", lon: 3.38, lat: 6.52, tz: "Africa/Lagos" },
       { name: "London", lon: -0.13, lat: 51.51, tz: "Europe/London" },
@@ -165,25 +134,9 @@ const site = {
     headline: "Tell us what you are building.",
     sub: "Share a few details. We will reply by email.",
     email: "hello@eduralabs.com",
-    topics: [
-      "New product",
-      "Website",
-      "Mobile app",
-      "AI",
-      "Design",
-      "Launchpad application",
-      "Other",
-    ],
-    budgets: [
-      "Not sure yet",
-      "Small: a focused feature or site",
-      "Medium: a full product or app",
-      "Large: a long-term or multi-part build",
-      "Prefer to discuss",
-    ],
     success: "Thanks. Your message is on its way. We will reply by email soon.",
     error: "Your message did not send. Please email us directly at hello@eduralabs.com.",
-    submitLabel: "Send message",
+    submitLabel: "Send brief",
   },
 
   footer: {

@@ -67,6 +67,11 @@ const pages = {
       sub: "Tell us a little about you. We read every application and reply by email.",
       success: "Thanks. Your application is in. We will reply by email.",
       error: "Your application did not send. Please email it to us at hello@eduralabs.com.",
+      statuses: ["Student", "Fresh graduate"],
+      // fresh graduates need at least a 2:1; the first two are eligible
+      classes: ["First class", "Second class upper (2:1)", "Second class lower (2:2)", "Third class or pass"],
+      eligibleClasses: 2,
+      ineligible: "Launchpad needs at least a Second Class Upper (2:1) for fresh graduates, so we can't take this application.",
     },
     faq: [
       { q: "Is Launchpad remote?", a: "Yes. Like the rest of Eduralabs, Launchpad is remote. You can join from anywhere." },
@@ -85,6 +90,22 @@ const pages = {
       { value: "project", label: "Start a project", subjectPrefix: "Project enquiry" },
       { value: "partnership", label: "Partnership", subjectPrefix: "Partnership" },
       { value: "other", label: "Something else", subjectPrefix: "Enquiry" },
+    ],
+    // brief form steps (components/contact-form.tsx); icon keys map to the icons in that file
+    needs: [
+      { label: "Web application", icon: "web" },
+      { label: "Mobile application", icon: "mobile" },
+      { label: "Product design", icon: "design" },
+      { label: "AI and automation", icon: "ai" },
+      { label: "Not sure yet", icon: "unsure" },
+    ],
+    stages: ["Starting from scratch", "Improving something live", "Ongoing support", "Not sure yet"],
+    timings: ["As soon as possible", "Within a month", "In 1 to 3 months", "Just exploring"],
+    reach: ["Email", "WhatsApp", "Phone call"],
+    steps: [
+      { name: "Send your brief", body: "A few clicks and a line or two about the idea." },
+      { name: "We reply", body: "A person on our team reads every brief and replies by email." },
+      { name: "We plan it together", body: "A short call to agree scope, timeline and cost before any work starts." },
     ],
   },
 
