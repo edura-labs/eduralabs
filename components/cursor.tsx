@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const HOVER = "a, button, [role='radio'], summary, label, select";
 
 /**
- * A dot that sits exactly on the pointer and a ring that follows it with a little lag. Inverts
+ * A dot that sits exactly on the pointer, with a ring and glow that follow with a little lag. Inverts
  * against whatever is under it, so it reads on putty, ink and the world band alike.
  * Mouse and trackpad only: touch, reduced motion and form fields keep the system cursor.
  */
@@ -22,13 +22,17 @@ export default function Cursor() {
 
     const loop = () => {
       rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-      r.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      g.style.transform = r.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(loop) : 0;
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       x = e.clientX; y = e.clientY;
-      g.style.transform = d.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      d.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (!g.dataset.on) {
+        rx = x; ry = y;
+        g.style.transform = r.style.transform = d.style.transform;
+      }
       d.dataset.on = r.dataset.on = g.dataset.on = "1";
       r.toggleAttribute("data-hover", !!(e.target as Element).closest?.(HOVER));
       if (!raf) raf = requestAnimationFrame(loop);
