@@ -42,6 +42,7 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 
 ## Intro animation (11 Dec 2026, done by Claude)
 - [x] `components/intro.tsx` and the `.intro` / `.ib` styles in `app/globals.css`: building blocks stack into the mark, once per visit (sessionStorage), with skip and reduced-motion support.
+- Fixed 11 Dec 2026: touch scrolling stayed blocked after the intro on phones until a reload. The scroll hold was only removed when the component unmounted, and it never unmounts. Now `release()` runs the moment the intro ends. Anything the intro adds to `window` must be removed in `release()`.
 - Note: don't animate `opacity` on `.ib`. Opacity below 1 flattens the cube faces into one plane and the blocks turn grey.
 - To make it play once ever instead of once per visit, change `sessionStorage` to `localStorage` in `introScript`.
 
