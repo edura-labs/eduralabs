@@ -27,11 +27,13 @@ export default function ScrollLine() {
       const w = main.clientWidth, h = main.scrollHeight;
       const edge = Math.max(10, Math.min(40, (w - 1280) / 2 + 24));
       const base = main.getBoundingClientRect().top;
-      const ys = Array.from(main.children)
-        .filter((c) => c.tagName === "SECTION")
-        .map((s) => s.getBoundingClientRect().top - base);
-      if (ys.length < 2) return setGeo(null);
-      const pts = ys.map((y, i) => ({ x: i % 2 ? w - edge : edge, y: Math.max(y, 0) + (i ? 0 : Math.min(innerHeight * 0.55, 420)) }));
+      const secs = Array.from(main.children).filter((c) => c.tagName === "SECTION");
+      if (secs.length < 2) return setGeo(null);
+      const ys = secs.map((s) => s.getBoundingClientRect().top - base);
+      // start below the page header, clear of its text; on a tall hero, part way down the first screen
+      const first = secs[0].getBoundingClientRect().height;
+      ys[0] = first > innerHeight * 1.2 ? Math.min(innerHeight * 0.55, 420) : first - 24;
+      const pts = ys.map((y, i) => ({ x: i % 2 ? w - edge : edge, y: Math.max(y, 0) }));
       pts.push({ x: pts.length % 2 ? w - edge : edge, y: h - 24 });
       let d = `M${pts[0].x} ${pts[0].y}`;
       for (let i = 1; i < pts.length; i++) {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import site from "@/content/site";
@@ -56,8 +57,8 @@ export default function Hero() {
             <Typewriter intro={hero.intro} words={hero.words} className="display text-[2.75rem] md:text-[5.5rem]" />
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted md:text-[1.375rem]">{hero.sub}</p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href={hero.primaryCta.href} className="btn-primary" data-magnetic>{hero.primaryCta.label}</a>
-              <a href={hero.secondaryCta.href} className="btn-secondary" data-magnetic>{hero.secondaryCta.label}</a>
+              <Link href={hero.primaryCta.href} className="btn-primary" data-magnetic>{hero.primaryCta.label}</Link>
+              <Link href={hero.secondaryCta.href} className="btn-secondary" data-magnetic>{hero.secondaryCta.label}</Link>
             </div>
           </div>
         </div>

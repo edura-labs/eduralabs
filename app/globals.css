@@ -70,6 +70,106 @@ html.has-cursor .cur-dot[data-on], html.has-cursor .cur-ring[data-on] { opacity:
   .footer-wordmark { animation: wordmark-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
 } }
 
+/* Skip link: hidden until focused from the keyboard */
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 200; padding: .75rem 1rem; border-radius: 12px; background: var(--accent); color: var(--accent-ink); transition: top .2s; }
+.skip-link:focus { top: 1rem; }
+
+/* Grid backdrop (as on gideonchukwuoma.com): hairline squares, faded in at the top and out at the bottom */
+.grid-bg { --grid-line: color-mix(in srgb, var(--line) 70%, transparent); --grid-size: clamp(1.7rem, 4vw, 3.5rem); --grid-fade: clamp(5rem, 18vw, 14rem); }
+.grid-bg::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-position: center top; background-size: var(--grid-size) var(--grid-size);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--grid-fade), #000 calc(100% - var(--grid-fade)), transparent);
+}
+
+/* Letter roll (components/nav.tsx): two copies of each letter; the pair slides up on hover or keyboard focus */
+.roll { display: inline-flex; }
+.roll-letter { display: inline-block; block-size: 1.2em; line-height: 1.2em; overflow: clip; }
+.roll-track { display: grid; transition: translate 340ms cubic-bezier(.2,.7,.2,1); }
+:is(a, button):is(:hover, :focus-visible) .roll-track { translate: 0 -50%; }
+
+/* Glass pill nav: translucent, blurred, with a light that follows the pointer along its edge (--lx/--ly/--lin) */
+.glass {
+  position: relative; isolation: isolate;
+  background: color-mix(in srgb, var(--surface) 70%, transparent); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 80%, transparent), inset 0 1px 0 rgb(255 255 255 / .35), var(--shadow-soft);
+}
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--lin, 0); transition: opacity .3s;
+  background: radial-gradient(160px circle at var(--lx, 50%) var(--ly, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+  .nav-pill { animation: nav-lift linear both; animation-timeline: scroll(root block); animation-range: 0 240px; }
+} }
+@keyframes nav-lift { to { transform: perspective(900px) translate3d(0, -2px, 14px) scale(1.015); } }
+.nav-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; font-size: .9375rem; color: var(--ink-muted); transition: color .2s, background .2s; }
+.nav-tab:hover { color: var(--ink); }
+.nav-tab[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+.menu-sheet { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); animation: sheet-in .3s ease-out both; }
+.menu-item { animation: roll-in .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes sheet-in { from { opacity: 0; } }
+@keyframes roll-in { from { opacity: 0; transform: translateY(60%) rotateX(-40deg); } }
+
+/* Scroll line (components/scroll-line.tsx): dotted, behind everything, fading as it crosses the middle */
+.scroll-line {
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; color: var(--line-strong);
+  mask-image: linear-gradient(to right, #000 0%, #000 14%, rgb(0 0 0 / .14) 38%, rgb(0 0 0 / .14) 62%, #000 86%, #000 100%);
+}
+.sl-dim, .sl-lit { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 9; }
+.sl-dim { stroke: currentColor; opacity: .55; }
+.sl-lit { stroke: var(--accent); stroke-width: 2.6; }
+.sl-node { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+.sl-node.lit { fill: var(--accent); stroke: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+.sl-head { fill: var(--accent); filter: drop-shadow(0 0 8px var(--accent)); }
+
+/* 3D cards: every card leans toward the pointer (data-tilt) and its data-depth layers rise toward the viewer */
+.card-3d { transform-style: preserve-3d; transition: box-shadow .4s; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 1px 2px rgb(22 26 46 / .04); }
+.card-3d:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 30px 60px -30px rgb(22 26 46 / .35), 0 0 0 1px var(--line); }
+[data-theme="dark"] .card-3d { box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), inset 0 0 0 1px var(--line); }
+[data-theme="dark"] .card-3d:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), inset 0 0 0 1px var(--line-strong), 0 30px 60px -30px rgb(0 0 0 / .9); }
+.practice-mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; font-family: var(--font-mono); font-size: .875rem; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.statement-card--accent { background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 14%, var(--surface-2)), var(--surface-2) 70%); }
+.cover { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 60%); }
+
+/* Screenshot frames (components/ui.tsx) */
+.browser { overflow: hidden; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgb(22 26 46 / .4); }
+.browser-bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.browser-bar span { width: 9px; height: 9px; border-radius: 999px; background: var(--line-strong); opacity: .6; }
+.phone { padding: 6px; border-radius: 2rem; background: #12141B; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -20px rgb(22 26 46 / .5); }
+
+/* Launchpad page: a deep band of its own in both themes */
+.launchpad-hero { background: #161A2E; color: #fff; }
+[data-theme="dark"] .launchpad-hero { background: #12141B; box-shadow: inset 0 -1px 0 var(--line); }
+.lp-eyebrow { color: #B9B7FF; } .lp-eyebrow .dot { background: #B9B7FF; }
+.lp-sub { color: #C9CCDA; }
+.launchpad-orbit { position: absolute; right: -12rem; top: -10rem; width: 44rem; aspect-ratio: 1; border-radius: 999px; opacity: .55;
+  background: repeating-radial-gradient(circle, transparent 0 46px, rgb(185 183 255 / .16) 47px 48px), radial-gradient(circle at 35% 35%, rgb(59 54 217 / .55), transparent 60%); }
+.launchpad-band { background: var(--surface-2); }
+.faq { border-top: 1px solid var(--line); padding-top: 1rem; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::after { content: "+"; color: var(--accent); transition: rotate .2s; }
+.faq[open] summary::after { rotate: 45deg; }
+
+/* Brief form (components/contact-form.tsx), after nexahub-alpha.vercel.app/contact */
+.brief-step { display: flex; align-items: center; gap: .75rem; font-weight: 600; font-size: 1.0625rem; }
+.brief-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.pill { position: relative; }
+.pill input, .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pill span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.125rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background .2s, color .2s, box-shadow .2s; }
+.pill input:checked + span { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.pill input:focus-visible + span, .choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.choice { position: relative; display: grid; gap: .75rem; align-content: start; min-height: 112px; padding: 1rem; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow .2s, background .2s, transform .2s; }
+.choice svg { color: var(--accent); }
+.choice:hover { transform: translateY(-2px); }
+.choice:has(input:checked) { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+.choice-tick { position: absolute; right: .875rem; top: .875rem; width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.choice input[type="radio"] ~ .choice-tick { border-radius: 999px; }
+.choice:has(input:checked) .choice-tick { background: var(--accent); box-shadow: none; }
+.choice:has(input:checked) .choice-tick::after { content: ""; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; rotate: 45deg; }
+
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -100,6 +200,11 @@ html.lenis, html.lenis body { height: auto; }
     background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow .2s;
   }
   .field:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+  /* selects draw their own chevron, padded off the right edge */
+  select.field {
+    appearance: none; padding-right: 2.75rem; background-repeat: no-repeat; background-position: right 1rem center; background-size: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5.5l4 4 4-4' fill='none' stroke='%23868B9E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
   .card { background: var(--surface-2); border-radius: var(--radius-xl); }
 
   /* interactive (components/motion.tsx): a soft accent light follows the pointer across the card */
