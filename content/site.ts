@@ -48,7 +48,7 @@ const site = {
         id: "engineering",
         name: "Software Engineering",
         summary: "Web apps, mobile apps and the systems behind them. Built to be fast, stable and easy to change.",
-        points: ["Web applications", "Mobile apps in Flutter", "Internal tools", "APIs and integrations"],
+        points: ["Web applications", "Mobile applications", "Internal tools", "APIs and integrations"],
       },
       {
         id: "design",
@@ -64,7 +64,7 @@ const site = {
       },
       {
         id: "launchpad",
-        name: "Edura Launchpad",
+        name: "Eduralabs Launchpad",
         summary: "Our training arm. Students and new graduates learn by working on real products with our team.",
         points: ["Internships", "Mentorship", "Hands-on product work"],
       },
@@ -117,10 +117,10 @@ const site = {
   },
 
   launchpad: {
-    name: "Edura Launchpad",
+    name: "Eduralabs Launchpad",
     eyebrow: "Training young minds",
     headline: "Learn by building real products.",
-    body: "Edura Launchpad is where students and new graduates start their careers. You join our team, work on real client products, and learn from people who ship software for a living. Mentorship included. Busywork not.",
+    body: "Eduralabs Launchpad is where students and new graduates start their careers. You join our team, work on real client products, and learn from people who ship software for a living. Mentorship included. Busywork not.",
     whoFor: [
       "University students in tech and design",
       "New graduates looking for a first role",
