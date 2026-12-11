@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/work";
@@ -8,7 +9,8 @@ export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug })
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? { title: p.name, description: p.summary } : {};
+  // in-progress client work stays out of search results until it launches
+  return p ? pageMeta(`/work/${p.slug}`, `${p.name}: ${p.sector}`, p.summary, { index: p.status === "live" }) : {};
 }
 
 // Case study layout follows gideonchukwuoma.com: back link, headline, spec, visit link, screens, story, next.

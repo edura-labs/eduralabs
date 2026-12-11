@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import site from "@/content/site";
 import { projects } from "@/content/work";
@@ -7,6 +8,9 @@ import { List, ProjectCard, SectionHead } from "@/components/ui";
 
 const { statement, practices, work, process, launchpad, about } = site;
 const featured = projects.filter((p) => p.status === "live");
+
+// The home page is the canonical "/" (set here, not in the layout, so no other page inherits it).
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
