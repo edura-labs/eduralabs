@@ -12,10 +12,11 @@ const HOVER = "a, button, [role='radio'], summary, label, select";
 export default function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const glow = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const root = document.documentElement, d = dot.current!, r = ring.current!;
+    const root = document.documentElement, d = dot.current!, r = ring.current!, g = glow.current!;
     root.classList.add("has-cursor");
     let x = -100, y = -100, rx = x, ry = y, raf = 0;
 
@@ -27,12 +28,12 @@ export default function Cursor() {
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       x = e.clientX; y = e.clientY;
-      d.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      d.dataset.on = r.dataset.on = "1";
+      g.style.transform = d.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      d.dataset.on = r.dataset.on = g.dataset.on = "1";
       r.toggleAttribute("data-hover", !!(e.target as Element).closest?.(HOVER));
       if (!raf) raf = requestAnimationFrame(loop);
     };
-    const hide = () => { delete d.dataset.on; delete r.dataset.on; };
+    const hide = () => { delete d.dataset.on; delete r.dataset.on; delete g.dataset.on; };
     const down = () => r.setAttribute("data-down", "");
     const up = () => r.removeAttribute("data-down");
 
@@ -50,6 +51,7 @@ export default function Cursor() {
 
   return (
     <>
+      <div ref={glow} className="cur-glow" aria-hidden />
       <div ref={ring} className="cur-ring" aria-hidden />
       <div ref={dot} className="cur-dot" aria-hidden />
     </>
