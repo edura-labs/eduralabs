@@ -16,7 +16,7 @@ npm run lint && npm run build
 ## Where things live
 
 | What | File |
-|---|---|
+| --- | --- |
 | Home copy, nav links, footer, world-band cities | `content/site.ts` |
 | About, Launchpad, Contact, Work and Privacy page copy, form options | `content/pages.ts` |
 | Case studies (one entry per project) and their screenshots | `content/work.ts`, `public/work/<slug>/` |
@@ -29,7 +29,7 @@ npm run lint && npm run build
 ## Pages
 
 | Route | What's on it |
-|---|---|
+| --- | --- |
 | `/` | Hero (typewriter, 3D blocks), statement, practices, featured work, process, Launchpad teaser, studio overview linking to About, world band |
 | `/work` | Live projects, then an "In progress" section |
 | `/work/[slug]` | Case study: headline, spec, visit link, screenshots, story, next project. One page per entry in `content/work.ts` |
@@ -41,6 +41,7 @@ npm run lint && npm run build
 Work cards use the lead screenshot in each project's `shots` array. Case studies show the cover and additional captures in browser and phone frames. In-progress projects can show snapshots, with the staging address omitted from the project data.
 
 Shared on every page:
+
 - **Intro** (`components/intro.tsx`): three clay blocks drop in and stack into the Eduralabs mark, the wordmark rises, and the screen wipes up (about 2.8s). It uses CSS 3D, not WebGL, so it shows on the first paint.
   - It plays once per visit, on whichever page the visitor lands on. A script in `<head>` sets `html[data-intro]` from `sessionStorage` before paint, so it doesn't replay on page changes or reloads.
   - It's skipped under reduced motion. A click, tap or Escape skips it, and a 6s safety timer hands the page back if anything goes wrong.
@@ -51,6 +52,7 @@ Shared on every page:
 ## Forms
 
 There is one form component (`components/contact-form.tsx`), laid out like nexahub's brief: numbered steps of choice cards and pills, then contact details. Both variants post to Web3Forms with different email subjects:
+
 - **Contact:** "Project enquiry: Name", "Partnership: Name" or "Enquiry: Name", depending on the reason picked.
 - **Launchpad:** "Launchpad application: Name". Fresh graduates below a 2:1 are told they aren't eligible, and the form won't send.
 
@@ -77,10 +79,10 @@ Checked at 390px (phone) and 1440px (desktop), light and dark. Layouts stack bel
 
 ## Contact form setup
 
-1. At web3forms.com, enter **hello@eduralabs.com** and take the access key from that inbox.
+1. At web3forms.com, enter **<hello@eduralabs.com>** and take the access key from that inbox.
 2. Add it as `NEXT_PUBLIC_WEB3FORMS_KEY` in `.env.local` and in Vercel → Settings → Environment Variables.
 
-Without a key the form tells visitors to email hello@eduralabs.com directly.
+Without a key the form tells visitors to email <hello@eduralabs.com> directly.
 
 ## Deploy (Vercel + Hostinger domain)
 
