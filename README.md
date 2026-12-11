@@ -51,6 +51,15 @@ There is one form component (`components/contact-form.tsx`), laid out like nexah
 - **Contact:** "Project enquiry: Name", "Partnership: Name" or "Enquiry: Name", depending on the reason picked.
 - **Launchpad:** "Launchpad application: Name". Fresh graduates below a 2:1 are told they aren't eligible, and the form won't send.
 
+## Search (SEO)
+
+- `app/robots.ts` and `app/sitemap.ts` produce `/robots.txt` and `/sitemap.xml`. Bump `lastModified` in the sitemap when content changes.
+- Every page sets its metadata with `pageMeta()` in `content/site.ts`: title, description, canonical URL, and share cards for Open Graph and X that use `app/opengraph-image.tsx`.
+- In-progress projects get `noindex` and stay out of the sitemap until they launch.
+- `app/layout.tsx` carries the Organization and WebSite structured data (JSON-LD): name, logo, email and founder.
+- Icons: `app/icon.svg`, `app/icon.png` (192px, the size Google wants for results), `app/apple-icon.png`, and `public/brand/icon-192.png` / `icon-512.png` for `app/manifest.ts`.
+- Google Search Console: verify with a **Domain property** using a DNS TXT record on Hostinger. No file is needed in the repo. Then submit `https://eduralabs.com/sitemap.xml`.
+
 ## Motion rules
 
 - All scroll motion runs from `components/motion.tsx` through data attributes: `data-speed` (parallax), `data-reveal` (fade up once), `data-line` (statement lines).

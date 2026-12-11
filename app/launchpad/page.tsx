@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/site";
 import pages from "@/content/pages";
 import ContactForm from "@/components/contact-form";
 import { List, SectionHead } from "@/components/ui";
 
 const { launchpad: lp } = pages;
 
-export const metadata: Metadata = { title: lp.name, description: lp.intro };
+export const metadata: Metadata = pageMeta("/launchpad", lp.name, lp.intro);
 
 // Its own look: a deep ink hero band and a track rail, so it reads as a programme, not a sales page.
 export default function LaunchpadPage() {

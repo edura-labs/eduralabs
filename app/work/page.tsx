@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/site";
 import pages from "@/content/pages";
 import { projects } from "@/content/work";
 import { PageHead, ProjectCard, SectionHead } from "@/components/ui";
@@ -7,7 +8,7 @@ const { work } = pages;
 const live = projects.filter((p) => p.status === "live");
 const wip = projects.filter((p) => p.status === "in-progress");
 
-export const metadata: Metadata = { title: "Work", description: work.intro };
+export const metadata: Metadata = pageMeta("/work", "Our work: web, mobile and AI products", work.intro);
 
 export default function WorkPage() {
   return (

@@ -34,6 +34,12 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 - On phones the scroll line's horizontal swings cross text faintly. If it looks busy, swing narrower on screens under 768px.
 - The phone menu has no focus trap yet. Tab can leave the sheet.
 
+## SEO (11 Dec 2026, done by Claude)
+- [x] robots, sitemap, manifest, a 192px icon and an Apple icon. Per-page canonical, titles and share cards through `pageMeta()`. Organization and WebSite JSON-LD.
+- [x] `/work/altior-logistics` is `noindex` and left out of the sitemap while it's in progress.
+- [ ] Gideon: verify eduralabs.com in Google Search Console (Domain property, DNS TXT record on Hostinger), then submit the sitemap and request indexing for `/`.
+- [ ] Confirm that https://www.linkedin.com/company/eduralabs/ exists. It's linked in the footer. If it's real, add it to `sameAs` in the layout's JSON-LD.
+
 ## Open questions for Gideon
 - Should commits be authored by "Eduralabs <hello@eduralabs.com>" (used so far) or by his own name?
 - Confirm that Elina Academy's role includes "Brand identity", and that Altior Logistics' role is "Product development".
