@@ -2,7 +2,7 @@
 
 Marketing site for **Eduralabs**, a remote-first software studio that designs and builds web apps, mobile apps and AI features for companies anywhere.
 
-One page, statically rendered. Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Lenis + GSAP for scroll, React Three Fiber for the hero's 3D. Deployed on Vercel.
+Six pages, all statically prerendered. Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Lenis + GSAP for scroll, React Three Fiber for the hero's 3D. Deployed on Vercel.
 
 ## Run it
 
@@ -17,39 +17,47 @@ npm run lint && npm run build
 
 | What | File |
 |---|---|
-| All copy: hero typewriter words, sections, case studies, world-band cities, contact options | `content/site.ts` |
+| Home copy, nav links, footer, world-band cities | `content/site.ts` |
+| About, Launchpad, Contact and Work page copy, form options | `content/pages.ts` |
+| Case studies (one entry per project) and their screenshots | `content/work.ts`, `public/work/<slug>/` |
 | Colours, shadows, radii, fonts (light and dark) | `docs/tokens.css`, explained in `docs/brand.md` |
-| Page layout and section order | `app/page.tsx` |
-| Global styles and small component classes (`btn-*`, `chip`, `field`, `card`, `icon-btn`, spotlight, cursor, wordmark) | `app/globals.css` |
-| Brief, positioning, sitemap | `docs/brief.md` |
-| Rules for coding agents | `CLAUDE.md`, `AGENTS.md`; Codex's task list is `docs/tasks-codex.md` |
+| Shared chrome on every page: nav, footer, motion, scroll line, cursor, back to top | `app/layout.tsx` |
+| Shared building blocks: Logo, PageHead, SectionHead, List, Frame, Cover, ProjectCard | `components/ui.tsx` |
+| Global styles and component classes | `app/globals.css` |
+| Rules for coding agents | `CLAUDE.md`, `AGENTS.md`; the live handoff is `docs/tasks-codex.md` |
 
-## Page, top to bottom
+## Pages
 
-1. **Nav**: logo, section links (tablet and up), Light / Dark / System theme switch, "Start a project".
-2. **Hero** (`components/hero.tsx`): typewriter headline (`typewriter.tsx`), fixed opening and rotating endings; the 3D clay blocks (`hero-scene.tsx`) assemble as you scroll. Static twin for reduced motion, no WebGL or 2-core devices: `hero-scene-fallback.tsx`.
-3. **Statement**: lines brighten as they scroll past.
-4. **Practices**: Software Engineering, Product Design, Eduralabs AI, Edura Launchpad.
-5. **Selected work**: AltiorCRM, Elina Academy, Western Pacific (tile art stands in for screenshots).
-6. **How we work**: four steps.
-7. **Launchpad**: training for students and new graduates.
-8. **About**: founder photo (`public/team/gideon.webp`).
-9. **World band** (`world-cta.tsx`): dotted map (`content/world-dots.ts`, generated from world-atlas) with light hopping city to city (a remote team, so no home base), each city showing its live local time.
-10. **Contact form** (`contact-form.tsx`): sends to hello@eduralabs.com through Web3Forms.
-11. **Footer** with the pressed-in "eduralabs" wordmark.
+| Route | What's on it |
+|---|---|
+| `/` | Hero (typewriter, 3D blocks), statement, practices, featured work, process, Launchpad and About teasers, world band |
+| `/work` | Live projects, then an "In progress" section |
+| `/work/[slug]` | Case study: headline, spec, visit link, screenshots, story, next project. One page per entry in `content/work.ts` |
+| `/about` | Vision and mission, core values, how we work, the CEO last |
+| `/launchpad` | Programme page with its own deep band: requirements, who it's for, what you get, steps, FAQ, application form |
+| `/contact` | Brief form with what happens next beside it |
 
-Always on screen: the dotted scroll path in the left margin (`scroll-line.tsx`, every screen size; its dots light in the accent as you scroll, and each section's node lights when reached), scroll-to-top button, custom cursor (`cursor.tsx`, mouse and trackpad only).
+Shared on every page:
+- **Nav** (`components/nav.tsx`): a glass pill whose links roll letter by letter on hover, as on gideonchukwuoma.com. The current page is marked, and phones get a full-screen menu.
+- **Scroll path** (`scroll-line.tsx`): a dotted line that swings from one side to the other, once per section. It sits behind the content and fades in the middle, so it reads as passing behind. It lights up as you scroll.
+- **Footer** with the "eduralabs" wordmark, a back-to-top button and the custom cursor (mouse and trackpad only).
+
+## Forms
+
+There is one form component (`components/contact-form.tsx`), laid out like nexahub's brief: numbered steps of choice cards and pills, then contact details. Both variants post to Web3Forms with different email subjects:
+- **Contact:** "Project enquiry: Name", "Partnership: Name" or "Enquiry: Name", depending on the reason picked.
+- **Launchpad:** "Launchpad application: Name". Fresh graduates below a 2:1 are told they aren't eligible, and the form won't send.
 
 ## Motion rules
 
 - All scroll motion runs from `components/motion.tsx` through data attributes: `data-speed` (parallax), `data-reveal` (fade up once), `data-line` (statement lines).
-- Pointer interactions, mouse and trackpad only, use the same file: `data-spotlight` (a soft accent light follows the pointer across a card), `data-tilt` (case-study art leans toward the pointer), `data-magnetic` (main buttons drift toward the pointer).
+- Pointer interactions, mouse and trackpad only, use the same file: `data-spotlight` (a soft accent light follows the pointer across a card), `data-tilt` (cards lean toward the pointer, and their `data-depth` layers rise), `data-magnetic` (main buttons drift toward the pointer).
 - Every effect has a reduced-motion answer: no smooth scroll, a static hero, the typewriter's first line, a still map, the system cursor.
 - The theme switch (`components/theme.tsx`) uses the View Transitions API: the old page sinks back while the new theme spreads from the switch. Browsers without it switch instantly.
 
 ## Responsive
 
-Checked at 390px (phone) and 1440px (desktop). Layouts stack below 768px, the nav collapses to logo, theme button and CTA, the world map widens past the card so cities stay legible, and on phones the scroll path runs in the 8px edge, passing behind full-width cards.
+Checked at 390px (phone) and 1440px (desktop), light and dark. Layouts stack below 768px, the nav collapses to logo, theme button and Menu, grids drop to two or one column, and the world map widens past the card so cities stay legible.
 
 ## Contact form setup
 
