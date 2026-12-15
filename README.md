@@ -90,3 +90,9 @@ Without a key the form tells visitors to email <hello@eduralabs.com> directly.
 2. Vercel → Settings → Domains → add `eduralabs.com` and `www.eduralabs.com`.
 3. Hostinger → DNS records, using the values Vercel shows (usually `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`). Remove old `A`/`CNAME` records on `@`/`www`; leave MX and TXT records alone, since they carry email.
 4. Wait for "Valid configuration" in Vercel. HTTPS is automatic.
+
+## Eduralabs Studio
+
+Run `npm run build` then `node studio/build.mjs`. Open `studio/dist/Eduralabs Studio.html` locally in Chrome. The build embeds the studio logo and fonts from the website build. The editor runs offline and sits outside the public site.
+
+Choose a template or blank canvas. Select a layer to edit its properties, drag to move, or use the upper and lower handles to rotate and resize. Save project downloads editable JSON, including imported images. Open restores that file. Save before closing the tab. Export supports PNG, SVG and the browser’s Save as PDF print option.

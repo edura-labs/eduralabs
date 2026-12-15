@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eduralabs Studio</title>
+  <style>
+    /*fonts*/
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        14px "Instrument Sans",
+        Arial,
+        sans-serif;
+      color: #161a2e;
+      background: #fff;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #dce0eb;
+      border-radius: 9px;
+      padding: 9px;
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+      min-height: 44px;
+    }
+    button:hover,
+    button.active {
+      background: #efefff;
+      color: #3b36d9;
+      border-color: #aaa7ff;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 12px 18px;
+      border-bottom: 1px solid #e3e5ec;
+    }
+    header svg {
+      width: 110px;
+      display: block;
+    }
+    header strong {
+      font: 600 20px "Familjen Grotesk";
+      border-left: 1px solid #ccd0df;
+      padding-left: 12px;
+      margin-right: auto;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr) 262px;
+      height: calc(100dvh - 70px);
+    }
+    aside {
+      overflow: auto;
+      padding: 16px;
+    }
+    nav {
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 14px;
+      margin: 16px 0 10px;
+    }
+    h2:first-child {
+      margin-top: 0;
+    }
+    label {
+      display: grid;
+      gap: 5px;
+      color: #4a5170;
+      font-size: 12px;
+      margin: 9px 0;
+    }
+    .row > * {
+      flex: 1;
+    }
+    textarea,
+    input,
+    select {
+      width: 100%;
+      font-size: 14px;
+    }
+    input[type="color"] {
+      height: 44px;
+      padding: 4px;
+      cursor: pointer;
+    }
+    #workspace {
+      overflow: auto;
+      background:
+        radial-gradient(#cfd2df 1px, transparent 1px) 0 0/18px 18px,
+        #f0f2f7;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    #paper {
+      position: relative;
+      margin: auto;
+      flex: none;
+      box-shadow: 0 6px 28px #161a2e1a;
+      touch-action: none;
+      user-select: none;
+    }
+    #paper > svg,
+    #templates button > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    [data-item] {
+      cursor: move;
+    }
+    #outline {
+      position: absolute;
+      border: 2px solid #57baff;
+      pointer-events: none;
+    }
+    #outline button {
+      position: absolute;
+      pointer-events: auto;
+      min-height: 0;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: 2px solid #228bee;
+      background: white;
+      border-radius: 50%;
+    }
+    #resize {
+      right: -10px;
+      bottom: -10px;
+      cursor: nwse-resize;
+    }
+    #turn {
+      left: calc(50% - 9px);
+      top: -32px;
+      cursor: grab;
+    }
+    #templates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    #templates button {
+      padding: 4px;
+      font-size: 12px;
+    }
+    #templates button > svg {
+      height: auto;
+      margin-bottom: 6px;
+    }
+    #layers button {
+      width: 100%;
+      margin-bottom: 4px;
+      text-align: left;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    #palette button {
+      border-radius: 50%;
+      flex: none;
+      width: 28px;
+      height: 28px;
+      min-height: 28px;
+    }
+    #export {
+      background: #3b36d9;
+      color: white;
+    }
+    #format {
+      width: auto;
+    }
+    #status {
+      text-align: center;
+      font-size: 12px;
+      margin: 12px auto 0;
+      color: #4a5170;
+    }
+    @media (max-width: 950px) {
+      main {
+        grid-template-columns: 155px minmax(0, 1fr) 210px;
+        height: calc(100dvh - 125px);
+      }
+      aside {
+        padding: 10px;
+      }
+    }
+    @media (max-width: 730px) {
+      main {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+      #workspace {
+        order: -1;
+        height: 68dvh;
+        min-height: 400px;
+      }
+      aside {
+        overflow: visible;
+      }
+      aside:last-child {
+        order: 0;
+      }
+      aside:first-child {
+        order: 1;
+      }
+      #templates {
+        grid-template-columns: repeat(2, minmax(0, 150px));
+      }
+      header {
+        padding: 8px;
+      }
+      header strong {
+        flex: 1;
+      }
+      nav {
+        gap: 4px;
+      }
+      nav button {
+        padding: 6px;
+      }
+    }
+    @media print {
+      header,
+      aside,
+      nav,
+      #outline,
+      #status {
+        display: none !important;
+      }
+      main,
+      #workspace {
+        display: block;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+        background: white;
+      }
+      #paper {
+        width: 100% !important;
+        height: auto !important;
+        box-shadow: none;
+      }
+      #paper > svg {
+        height: auto;
+      }
+      body {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <style id="printSize"></style>
+  <header>
+    <div id="brand"><!--brand--></div>
+    <strong>Studio</strong> <button id="undo">Undo</button
+    ><button id="redo">Redo</button> <button id="save">Save project</button
+    ><button id="open">Open</button>
+    <select id="format" aria-label="Export format">
+      <option>PNG</option>
+      <option>SVG</option>
+      <option>PDF</option></select
+    ><button id="export">Export ↗</button>
+  </header>
+  <main>
+    <aside>
+      <h2>Templates</h2>
+      <div id="templates"></div>
+      <h2>New canvas</h2>
+      <select id="size" aria-label="Canvas size">
+        <option value="1350">Portrait · 4:5</option>
+        <option value="1080">Square · 1:1</option>
+        <option value="1920">Story · 9:16</option>
+        <option value="608">Landscape · 16:9</option>
+      </select>
+      <button id="blank">Create blank</button>
+      <h2>Layers</h2>
+      <div id="layers"></div>
+    </aside>
+    <section id="workspace">
+      <nav>
+        <button id="text">+ Text</button><button id="shape">Shape</button
+        ><button id="logo">Logo</button><button id="image">Image</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><button id="fit">Fit</button
+        ><button id="plus" aria-label="Zoom in">+</button>
+      </nav>
+      <div id="paper"></div>
+      <div id="status" role="status"></div>
+    </section>
+    <aside>
+      <h2>Canvas</h2>
+      <label>Design name<input id="name" /></label
+      ><label>Background<input type="color" id="background" /></label>
+      <h2>Brand colours</h2>
+      <div class="row" id="palette"></div>
+      <div id="properties"></div>
+    </aside>
+  </main>
+  <input
+    hidden
+    type="file"
+    id="upload"
+    accept="image/png,image/jpeg,image/webp"
+  />
+  <input hidden type="file" id="project" accept=".json" />
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const ink = "#161a2e",
+      blue = "#3b36d9",
+      white = "#fbfbfd",
+      orange = "#ff5a36",
+      mist = "#dcdcff";
+    const families = [
+      "Familjen Grotesk",
+      "Instrument Sans",
+      "Geist Mono",
+      "Arial",
+      "Georgia",
+    ];
+    const logoPaths = $("brand").querySelector("svg").innerHTML;
+    const fontRules = document
+      .querySelector("style")
+      .textContent;
+    const shape = (x, y, w, h, color, r = 0, angle = 0) => ({
+      kind: "Shape",
+      x,
+      y,
+      w,
+      h,
+      color,
+      r,
+      angle,
+    });
+    const logo = (color, x = 76, y = 76, w = 225) => ({
+      ...shape(x, y, w, (w * 64) / 280, color),
+      kind: "Logo",
+    });
+    function text(value, x, y, size, color, font = 0, w = 940) {
+      return {
+        ...shape(x, y, w, size * value.split("\n").length, color),
+        kind: "Text",
+        value,
+        size,
+        font,
+        align: "left",
+      };
+    }
+    function tile(x, y, size, color, angle) {
+      return { ...shape(x, y, size, size, color, 0, angle), kind: "Tile" };
+    }
+    const designs = [
+      {
+        name: "Launchpad",
+        height: 1350,
+        background: blue,
+        items: [
+          logo(white),
+          text("LAUNCHPAD", 776, 80, 32, white, 2, 270),
+          text("Learn by\nbuilding.", 65, 176, 182, white),
+          text(
+            "Remote mentorship and hands-on projects\nfor students and new graduates.",
+            78,
+            593,
+            42,
+            white,
+            1,
+          ),
+          tile(136, 850, 260, mist, -14),
+          tile(425, 780, 285, orange, 12),
+          tile(750, 725, 221, white, -9),
+          shape(76, 1190, 928, 2, mist),
+          text("Apply to Launchpad", 76, 1231, 40, white),
+          text("eduralabs.com/launchpad", 574, 1237, 29, white, 2, 470),
+        ],
+      },
+      {
+        name: "Studio services",
+        height: 1350,
+        background: white,
+        items: [
+          logo(ink),
+          text("SOFTWARE STUDIO", 731, 85, 28, blue, 2, 320),
+          text("From idea\nto launch.", 61, 162, 177, ink),
+          tile(120, 606, 310, blue, -12),
+          tile(397, 563, 335, ink, 10),
+          tile(735, 648, 225, orange, 22),
+          text(
+            "Web apps, mobile apps and AI features,\ndesigned and built by one remote team.",
+            76,
+            994,
+            42,
+            ink,
+            1,
+          ),
+          shape(76, 1170, 928, 105, blue, 52),
+          text("Start a project", 116, 1197, 43, white),
+          text("eduralabs.com/contact", 568, 1206, 29, white, 2, 430),
+        ],
+      },
+    ];
+    const esc = (value) =>
+      String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    function render(design, embed = false) {
+      const layers = design.items
+        .map((o, i) => {
+          const { w, h } = o;
+          let body;
+          if (o.kind === "Text") {
+            const x = { left: 0, center: w / 2, right: w }[o.align];
+            const anchor = { left: "start", center: "middle", right: "end" }[
+              o.align
+            ];
+            body = o.value
+              .split("\n")
+              .map(
+                (line, j) =>
+                  `<text x="${x}" y="${(j + 0.83) * o.size}" text-anchor="${anchor}" font-family="${families[o.font]}" font-weight="${o.font === 0 ? 600 : 400}" font-size="${o.size}" letter-spacing="${o.font === 0 ? -0.035 * o.size : 0}">${esc(line)}</text>`,
+              )
+              .join("");
+          } else if (o.kind === "Logo")
+            body = `<svg width="${w}" height="${h}" viewBox="0 0 280 64">${logoPaths}</svg>`;
+          else if (o.kind === "Image")
+            body = `<image width="${w}" height="${h}" href="${esc(o.src)}" preserveAspectRatio="none"/>`;
+          else if (o.kind === "Tile")
+            body = `<svg width="${w}" height="${h}" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M20 0H44Q64 0 64 20V44Q64 64 44 64H0V20Q0 0 20 0 M31 24a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg>`;
+          else body = `<rect width="${w}" height="${h}" rx="${o.r}"/>`;
+          return `<g data-item="${i}" transform="translate(${o.x} ${o.y}) rotate(${o.angle} ${w / 2} ${h / 2})" fill="${esc(o.color)}">${body}</g>`;
+        })
+        .join("");
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${design.height}" viewBox="0 0 1080 ${design.height}">${embed ? "<style>" + fontRules + "</style>" : ""}<rect width="100%" height="100%" fill="${esc(design.background)}"/>${layers}</svg>`;
+    }
+    let doc = structuredClone(designs[0]),
+      index = -1,
+      zoom = 1,
+      scale = 1,
+      drag;
+    const past = [],
+      future = [];
+    const current = () => doc.items[index];
+    function record() {
+      past.push(structuredClone(doc));
+      if (past.length > 60) past.shift();
+      future.length = 0;
+    }
+    function change(fn) {
+      record();
+      fn();
+      refresh();
+    }
+    function restore(from, to) {
+      if (!from.length) return;
+      to.push(doc);
+      doc = from.pop();
+      index = -1;
+      refresh();
+    }
+    function draw() {
+      const paper = $("paper");
+      const workspace = $("workspace");
+      scale =
+        zoom *
+        Math.min(
+          (workspace.clientWidth - 38) / 1080,
+          (workspace.clientHeight -
+            workspace.querySelector("nav").offsetHeight -
+            90) /
+            doc.height,
+        );
+      paper.style.width = 1080 * scale + "px";
+      paper.style.height = doc.height * scale + "px";
+      paper.innerHTML = render(doc);
+      const o = current();
+      if (o) {
+        paper.insertAdjacentHTML(
+          "beforeend",
+          '<div id="outline"><button id="turn" aria-label="Rotate"></button><button id="resize" aria-label="Resize"></button></div>',
+        );
+        Object.assign($("outline").style, {
+          left: o.x * scale + "px",
+          top: o.y * scale + "px",
+          width: o.w * scale + "px",
+          height: o.h * scale + "px",
+          transform: "rotate(" + o.angle + "deg)",
+        });
+      }
+      $("status").textContent =
+        "1080 × " + doc.height + " px · " + Math.round(scale * 100) + "%";
+      $("undo").disabled = !past.length;
+      $("redo").disabled = !future.length;
+    }
+    function button(parent, title, action) {
+      const b = document.createElement("button");
+      b.textContent = title;
+      b.onclick = action;
+      parent.append(b);
+      return b;
+    }
+    function add(item) {
+      change(() => {
+        index = doc.items.push(item) - 1;
+      });
+    }
+    function remove() {
+      if (current())
+        change(() => {
+          doc.items.splice(index, 1);
+          index = -1;
+        });
+    }
+    function reorder(delta) {
+      const next = index + delta;
+      if (doc.items[next])
+        change(() => {
+          const item = doc.items.splice(index, 1)[0];
+          doc.items.splice(next, 0, item);
+          index = next;
+        });
+    }
+    function select(i) {
+      index = i;
+      refresh();
+    }
+    function refresh() {
+      draw();
+      $("name").value = doc.name;
+      $("background").value = doc.background;
+      $("layers").replaceChildren();
+      doc.items.forEach((o, i) => {
+        const b = button($("layers"), o.value || o.kind, () => select(i));
+        b.classList.toggle("active", i === index);
+        $("layers").prepend(b);
+      });
+      const panel = $("properties");
+      panel.replaceChildren();
+      const o = current();
+      if (!o) return;
+      panel.innerHTML = "<h2>" + o.kind + "</h2>";
+      function field(key, title, type = "number", choices = []) {
+        const label = document.createElement("label");
+        label.textContent = title;
+        const input = document.createElement(
+          choices.length
+            ? "select"
+            : type === "textarea"
+              ? "textarea"
+              : "input",
+        );
+        if (choices.length)
+          choices.forEach((v, i) =>
+            input.add(new Option(v, key === "font" ? i : v)),
+          );
+        else if (type !== "textarea") input.type = type;
+        input.value = o[key];
+        label.append(input);
+        panel.append(label);
+        input.onchange = () =>
+          change(() => {
+            if (type === "number" && !choices.length) {
+              const n = Number(input.value);
+              if (!Number.isFinite(n)) return;
+              const value = ["w", "h", "size"].includes(key)
+                ? Math.max(1, n)
+                : n;
+              if (["Logo", "Tile"].includes(o.kind) && key === "w")
+                o.h *= value / o.w;
+              o[key] = value;
+            } else o[key] = key === "font" ? Number(input.value) : input.value;
+            if (o.kind === "Text") o.h = o.size * o.value.split("\n").length;
+          });
+      }
+      if (o.kind === "Text") {
+        field("value", "Text · Enter for a new line", "textarea");
+        field("font", "Font", "select", families);
+        field("size", "Font size");
+        field("align", "Alignment", "select", ["left", "center", "right"]);
+      }
+      if (o.kind !== "Image") field("color", "Fill", "color");
+      field("x", "X");
+      field("y", "Y");
+      field("w", "Width");
+      if (["Shape", "Image"].includes(o.kind)) field("h", "Height");
+      if (o.kind === "Shape") field("r", "Corner radius");
+      field("angle", "Rotation (degrees)");
+      button(panel, "Centre", () => change(() => (o.x = (1080 - o.w) / 2)));
+      button(panel, "Forward", () => reorder(1));
+      button(panel, "Back", () => reorder(-1));
+      button(panel, "Duplicate", () => add({ ...o, x: o.x + 30, y: o.y + 30 }));
+      button(panel, "Delete", remove);
+    }
+    const paper = $("paper");
+    paper.onpointerdown = (e) => {
+      const mode = e.target.id;
+      if (!["resize", "turn"].includes(mode))
+        select(Number(e.target.closest("[data-item]")?.dataset.item ?? -1));
+      if (!current()) return;
+      const o = current(),
+        box = paper.getBoundingClientRect();
+      drag = {
+        mode,
+        x: e.clientX,
+        y: e.clientY,
+        cx: box.left + (o.x + o.w / 2) * scale,
+        cy: box.top + (o.y + o.h / 2) * scale,
+        original: { ...o },
+      };
+      paper.setPointerCapture(e.pointerId);
+    };
+    paper.onpointermove = (e) => {
+      if (!drag) return;
+      const { mode, x, y, cx, cy, original } = drag;
+      const o = current();
+      if (!drag.changed) {
+        record();
+        drag.changed = true;
+      }
+      if (mode === "turn")
+        o.angle = Math.round(
+          (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI + 90,
+        );
+      else if (mode === "resize") {
+        const ratio = Math.max(
+          0.05,
+          Math.hypot(e.clientX - cx, e.clientY - cy) /
+            Math.max(1, Math.hypot(x - cx, y - cy)),
+        );
+        for (const key of ["w", "h", "size", "r"])
+          if (key in original) o[key] = original[key] * ratio;
+        o.x = original.x + (original.w - o.w) / 2;
+        o.y = original.y + (original.h - o.h) / 2;
+      } else {
+        o.x = Math.round(original.x + (e.clientX - x) / scale);
+        o.y = Math.round(original.y + (e.clientY - y) / scale);
+      }
+      draw();
+    };
+    paper.onlostpointercapture = () => {
+      drag = null;
+      refresh();
+    };
+    function load(design) {
+      change(() => {
+        doc = structuredClone(design);
+        zoom = 1;
+        index = -1;
+      });
+    }
+    for (const design of designs) {
+      const b = button($("templates"), design.name, () => load(design));
+      b.insertAdjacentHTML("afterbegin", render(design));
+    }
+    for (const color of [ink, blue, orange, mist, white]) {
+      const b = button($("palette"), "", () =>
+        change(() => {
+          if (current() && current().kind !== "Image") current().color = color;
+          else doc.background = color;
+        }),
+      );
+      b.style.background = color;
+      b.title = color;
+      b.setAttribute("aria-label", "Apply " + color);
+    }
+    $("name").onchange = (e) =>
+      change(() => (doc.name = e.target.value || "Untitled"));
+    $("background").onchange = (e) =>
+      change(() => (doc.background = e.target.value));
+    $("blank").onclick = () =>
+      load({
+        name: "Untitled",
+        height: Number($("size").value),
+        background: white,
+        items: [],
+      });
+    $("text").onclick = () =>
+      add(
+        text(
+          "Your text",
+          100,
+          200,
+          80,
+          doc.background === white ? ink : white,
+          0,
+          520,
+        ),
+      );
+    $("shape").onclick = () => add(shape(180, 230, 300, 300, orange, 54));
+    $("logo").onclick = () => add(logo(doc.background === white ? ink : white));
+    $("undo").onclick = () => restore(past, future);
+    $("redo").onclick = () => restore(future, past);
+    $("fit").onclick = () => {
+      zoom = 1;
+      draw();
+    };
+    $("minus").onclick = () => {
+      zoom = Math.max(0.5, zoom - 0.25);
+      draw();
+    };
+    $("plus").onclick = () => {
+      zoom = Math.min(5, zoom + 0.25);
+      draw();
+    };
+    $("image").onclick = () => $("upload").click();
+    $("open").onclick = () => $("project").click();
+    $("upload").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const w = Math.min(640, (doc.height * 0.7 * img.width) / img.height);
+          add({
+            ...shape(90, 90, w, (w * img.height) / img.width, white),
+            kind: "Image",
+            src: reader.result,
+          });
+        };
+        img.onerror = () => alert("Choose a PNG, JPEG or WebP image.");
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    };
+    $("project").onchange = async (e) => {
+      try {
+        const project = JSON.parse(await e.target.files[0].text());
+        const validColor = (c) => /^#[0-9a-f]{6}$/i.test(c);
+        if (
+          !validColor(project.background) ||
+          !Number.isFinite(project.height) ||
+          project.height <= 0 ||
+          typeof project.name !== "string"
+        )
+          throw Error();
+        for (const o of project.items) {
+          if (
+            !["Shape", "Text", "Image", "Tile", "Logo"].includes(o.kind) ||
+            ![o.x, o.y, o.w, o.h, o.angle, o.r].every(Number.isFinite) ||
+            !validColor(o.color)
+          )
+            throw Error();
+          if (
+            o.kind === "Text" &&
+            (!Number.isFinite(o.size) ||
+              typeof o.value !== "string" ||
+              !Number.isInteger(o.font) ||
+              !families[o.font] ||
+              !["left", "center", "right"].includes(o.align))
+          )
+            throw Error();
+          if (
+            o.kind === "Image" &&
+            !/^data:image\/(png|jpeg|webp);base64,/.test(o.src)
+          )
+            throw Error();
+        }
+        load(project);
+      } catch {
+        alert("Choose a valid Studio project file.");
+      }
+      e.target.value = "";
+    };
+    function download(blob, extension) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = doc.name + "." + extension;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    }
+    $("save").onclick = () =>
+      download(
+        new Blob([JSON.stringify(doc)], { type: "application/json" }),
+        "json",
+      );
+    async function png(design) {
+      const img = new Image();
+      const url = URL.createObjectURL(
+        new Blob([render(design, true)], { type: "image/svg+xml" }),
+      );
+      try {
+        img.src = url;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = design.height;
+        canvas.getContext("2d").drawImage(img, 0, 0);
+        return await new Promise((resolve) => canvas.toBlob(resolve));
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+    $("export").onclick = async () => {
+      const format = $("format").value;
+      if (format === "PDF") {
+        $("printSize").textContent =
+          "@page{size:1080px " + doc.height + "px;margin:0}";
+        window.print();
+      } else if (format === "SVG")
+        download(
+          new Blob([render(doc, true)], { type: "image/svg+xml" }),
+          "svg",
+        );
+      else download(await png(doc), "png");
+    };
+    window.onkeydown = (e) => {
+      if (e.target.matches("input,textarea,select")) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        $(e.shiftKey ? "redo" : "undo").click();
+      }
+      if (e.key === "Delete" || e.key === "Backspace") remove();
+      if (e.key === "Escape") select(-1);
+    };
+    new ResizeObserver(draw).observe($("workspace"));
+    refresh();
+  </script>
+</html>
