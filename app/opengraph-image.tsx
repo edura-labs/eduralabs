@@ -25,7 +25,7 @@ export default function OG() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div style={{ fontSize: 72, fontWeight: 700, color: ink, lineHeight: 1.02, letterSpacing: -2 }}>{site.hero.headline}</div>
-            <div style={{ fontSize: 30, color: muted }}>Web, mobile and AI products for companies anywhere.</div>
+            <div style={{ fontSize: 30, color: muted }}>Websites, web apps and mobile apps for companies anywhere.</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", justifyContent: "center", gap: 20 }}>
