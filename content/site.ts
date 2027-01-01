@@ -90,9 +90,8 @@ const site = {
     headline: "Learn by building real products.",
     body: "Eduralabs Launchpad trains university and polytechnic students and new graduates. They work remotely with us on real products, with one-to-one mentorship and regular code and design reviews.",
     whoFor: [
-      "University students in tech and design",
+      "University and polytechnic students in tech and design",
       "New graduates looking for a first role",
-      "Self-taught builders ready for real work",
     ],
     offers: [
       "Internships on live projects",
@@ -131,7 +130,7 @@ const site = {
     headline: "Tell us what you are building.",
     sub: "Send a short brief. We reply by email within three business days.",
     email: "hello@eduralabs.com",
-    success: "Thanks. Your message is on its way. We will reply by email soon.",
+    success: "Thanks. Your message is on its way. We reply by email within three business days.",
     error: "Your message did not send. Please email us directly at hello@eduralabs.com.",
     submitLabel: "Send brief",
   },

@@ -1,6 +1,6 @@
 # eduralabs.com
 
-Marketing site for **Eduralabs**, a remote-first software studio that designs and builds web apps, mobile apps and AI features for companies anywhere.
+Marketing site for **Eduralabs**, a small, remote-first software studio that designs, builds and maintains websites, web apps and mobile apps for companies.
 
 All public routes are statically prerendered. Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Lenis + GSAP for scroll, React Three Fiber for the hero's 3D. Deployed on Vercel.
 
