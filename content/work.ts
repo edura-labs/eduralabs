@@ -33,53 +33,6 @@ const wisperiaShot = (file: string, alt: string): Shot => ({
 
 export const projects: Project[] = [
   {
-    slug: "altiorcrm",
-    name: "AltiorCRM",
-    status: "live",
-    kind: "client",
-    sector: "Commerce software",
-    url: "https://altiorcrm.com",
-    urlLabel: "Visit AltiorCRM",
-    headline: { before: "A CRM built around ", emphasis: "online sellers", after: "." },
-    summary:
-      "Altior Essentials' CRM for e-commerce teams: sales, logistics, inventory and team accountability in one place. We ship new features and keep the platform running.",
-    client: "Altior Essentials",
-    role: ["Feature development", "Maintenance and support"],
-    platforms: ["Web"],
-    shots: [
-      { src: "/work/altiorcrm/hero-desktop.webp", alt: "AltiorCRM home page for African e-commerce sellers", kind: "desktop", w: 1440, h: 900 },
-      { src: "/work/altiorcrm/about-desktop.webp", alt: "AltiorCRM about page", kind: "desktop", w: 1440, h: 900 },
-      { src: "/work/altiorcrm/hero-mobile.webp", alt: "AltiorCRM home page on a phone", kind: "mobile", w: 390, h: 844 },
-    ],
-    steps: [
-      {
-        title: "Problem",
-        body: [
-          "Online sellers juggle orders, deliveries, stock and staff across chats and spreadsheets. Things slip, and nobody can see the whole picture.",
-          "AltiorCRM, owned by Altior Essentials, brings sales, logistics, inventory and team accountability into one platform.",
-        ],
-      },
-      {
-        title: "Our role",
-        body: [
-          "We did not build the original system. Altior Essentials owns it.",
-          "We work on it with them: we develop new features and look after maintenance and support for the live platform.",
-        ],
-      },
-      {
-        title: "Approach",
-        body: [
-          "The product is already in daily use, so every change has to land without getting in the way of the people relying on it.",
-          "We work in small, careful releases and keep the platform's promise in mind: fast, simple and reliable.",
-        ],
-      },
-      {
-        title: "Status",
-        body: ["AltiorCRM is live at altiorcrm.com. Our work on it is ongoing."],
-      },
-    ],
-  },
-  {
     slug: "elina-academy",
     name: "Elina Academy",
     status: "live",
@@ -89,9 +42,9 @@ export const projects: Project[] = [
     urlLabel: "Visit Elina Academy",
     headline: { before: "Speak the language of ", emphasis: "home", after: "." },
     summary:
-      "A website for an online school teaching live Hausa and Igbo classes to children and adults worldwide, especially diaspora families. We designed and built it.",
+      "Website, logo, brand kit and social-media covers for an online school teaching live Hausa and Igbo classes, mostly to families abroad. We designed and built all of it.",
     client: "Elina Academy",
-    role: ["Website design", "Website build", "Brand identity"],
+    role: ["Website design", "Website build", "Logo and brand kit", "Social-media covers"],
     platforms: ["Web"],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "Lenis", "Web3Forms"],
     shots: [
@@ -110,7 +63,7 @@ export const projects: Project[] = [
       {
         title: "Our role",
         body: [
-          "We designed and built the website, including the logo and visual identity, from the first plan to the live site.",
+          "We designed and built the website, the logo, the brand kit and the social-media covers, from the first plan to the live site.",
         ],
       },
       {
@@ -135,45 +88,48 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "western-pacific",
-    name: "Western Pacific Solutions Limited",
+    slug: "altiorcrm",
+    name: "AltiorCRM",
     status: "live",
     kind: "client",
-    sector: "Marine, oil & gas and engineering",
-    url: "https://westernpacificsolutionslimited.com",
-    urlLabel: "Visit the website",
-    headline: { before: "A corporate site that shows the ", emphasis: "whole firm", after: "." },
+    sector: "Commerce software",
+    url: "https://altiorcrm.com",
+    urlLabel: "Visit AltiorCRM",
+    headline: { before: "A CRM built around ", emphasis: "online sellers", after: "." },
     summary:
-      "A corporate website for a firm in marine support, oil and gas, civil construction, waste management and engineering design. We designed and built it.",
-    client: "Western Pacific Solutions Limited",
-    role: ["Website design", "Website build"],
+      "We maintain and extend AltiorCRM, Altior Essentials' CRM for e-commerce sellers: sales, deliveries, stock and staff in one place, used by more than 500 businesses.",
+    client: "Altior Essentials",
+    role: ["Feature development", "Maintenance and support"],
     platforms: ["Web"],
     shots: [
-      { src: "/work/western-pacific/hero-desktop.webp", alt: "Western Pacific Solutions home page and service categories", kind: "desktop", w: 1440, h: 900 },
-      { src: "/work/western-pacific/details-desktop.webp", alt: "Western Pacific Solutions company profile", kind: "desktop", w: 1440, h: 900 },
-      { src: "/work/western-pacific/hero-mobile.webp", alt: "Western Pacific Solutions service categories on a phone", kind: "mobile", w: 390, h: 844 },
+      { src: "/work/altiorcrm/hero-desktop.webp", alt: "AltiorCRM home page for African e-commerce sellers", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/altiorcrm/about-desktop.webp", alt: "AltiorCRM about page", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/altiorcrm/hero-mobile.webp", alt: "AltiorCRM home page on a phone", kind: "mobile", w: 390, h: 844 },
     ],
     steps: [
       {
         title: "Problem",
         body: [
-          "Western Pacific Solutions Limited works across several industries at once. Its website had to explain all of them clearly to prospective clients and partners.",
+          "Online sellers juggle orders, deliveries, stock and staff across chats and spreadsheets. Things slip, and nobody can see the whole picture.",
+          "AltiorCRM, owned by Altior Essentials, brings sales, logistics, inventory and team accountability into one platform.",
         ],
       },
       {
         title: "Our role",
-        body: ["We designed and built the website."],
+        body: [
+          "Altior Essentials built and owns AltiorCRM. Since November 2025, we have shipped new features and handled maintenance and support on the live platform.",
+        ],
       },
       {
         title: "Approach",
         body: [
-          "Each line of business has its own page: marine support, oil and gas support, civil construction and remodelling, waste management and tank cleaning, and general services.",
-          "Around them sit the company profile, core values, projects, clients and a contact page with a message form.",
+          "The product is already in daily use, so every change has to land without getting in the way of the people relying on it.",
+          "We work in small, careful releases and keep the platform's promise in mind: fast, simple and reliable.",
         ],
       },
       {
         title: "Outcome",
-        body: ["The site is live at westernpacificsolutionslimited.com."],
+        body: ["AltiorCRM is live at altiorcrm.com and our work on it continues. More than 500 businesses use it, according to Altior Essentials."],
       },
     ],
   },
@@ -187,10 +143,10 @@ export const projects: Project[] = [
     urlLabel: "Get it on Google Play",
     headline: { before: "A daily quote, ", emphasis: "offline", after: "." },
     summary:
-      "Our own offline-first Flutter app for discovering, saving and sharing curated quotes. Built by our founder and published on Google Play.",
+      "Our own quotes app, built in Flutter, a framework for building mobile applications. The whole quote library lives on the phone, so it works with no connection. Live on Google Play.",
     role: ["Product design", "Mobile development", "Play Store release"],
-    platforms: ["Android", "iOS"],
-    stack: ["Flutter", "Riverpod", "GoRouter", "Isar", "Dio"],
+    platforms: ["Android"],
+    stack: ["Flutter (a framework for building mobile applications)", "Riverpod", "GoRouter", "Isar", "Dio"],
     shots: [
       { src: "/work/wisperia/hero-desktop.webp", alt: "Wisperia’s Google Play listing and app previews", kind: "desktop", w: 1440, h: 900 },
       wisperiaShot("02_home.webp", "Wisperia home screen with the daily quote"),
@@ -210,7 +166,7 @@ export const projects: Project[] = [
       {
         title: "Our role",
         body: [
-          "Wisperia is our own product, built by our founder, Gideon Chukwuoma. He designed and built it from the first Flutter scaffold through the Android release, including an iOS interface with platform-specific navigation and controls.",
+          "Wisperia is an Eduralabs product. Gideon Chukwuoma designed and built it, from the first Flutter scaffold to the Google Play release. An iOS version is built and not yet released.",
         ],
       },
       {
@@ -236,39 +192,45 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "altior-logistics",
-    name: "Altior Logistics",
-    status: "in-progress",
+    slug: "western-pacific",
+    name: "Western Pacific Solutions Limited",
+    status: "live",
     kind: "client",
-    sector: "Logistics software",
-    // in progress: shown here, but no link to the staging site (not public yet)
-    headline: { before: "Logistics operations, ", emphasis: "in one place", after: "." },
+    sector: "Marine, oil & gas and engineering",
+    url: "https://westernpacificsolutionslimited.com",
+    urlLabel: "Visit the website",
+    headline: { before: "A corporate site that shows the ", emphasis: "whole firm", after: "." },
     summary:
-      "An operating platform for logistics organisations, delivery teams, agents and vendors, in development for Altior Essentials. Not launched yet.",
-    client: "Altior Essentials",
-    role: ["Product development"],
+      "A corporate website for a Nigerian firm working in marine support, oil and gas, construction, waste management and engineering design. We designed and built it.",
+    client: "Western Pacific Solutions Limited",
+    role: ["Website design", "Website build"],
     platforms: ["Web"],
     shots: [
-      { src: "/work/altior-logistics/home-hero.webp", alt: "Altior Logistics home page: run every delivery from one connected platform", kind: "desktop", w: 800, h: 500 },
-      { src: "/work/altior-logistics/details-desktop.webp", alt: "Altior Logistics public overview of orders and delivery workflows", kind: "desktop", w: 1440, h: 900 },
-      { src: "/work/altior-logistics/hero-mobile.webp", alt: "Altior Logistics public home page on a phone", kind: "mobile", w: 390, h: 844 },
+      { src: "/work/western-pacific/hero-desktop.webp", alt: "Western Pacific Solutions home page and service categories", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/western-pacific/details-desktop.webp", alt: "Western Pacific Solutions company profile", kind: "desktop", w: 1440, h: 900 },
+      { src: "/work/western-pacific/hero-mobile.webp", alt: "Western Pacific Solutions service categories on a phone", kind: "mobile", w: 390, h: 844 },
     ],
     steps: [
       {
         title: "Problem",
         body: [
-          "Logistics businesses coordinate orders, delivery operations, agents, vendors and remittance. Altior Logistics is being built to run that work from one platform.",
+          "The firm works in five industries at once. Prospective clients and partners had to see each one clearly and reach the right contact.",
         ],
       },
       {
         title: "Our role",
-        body: ["We are building the platform with Altior Essentials."],
+        body: ["We designed and built the website."],
       },
       {
-        title: "Status",
+        title: "Approach",
         body: [
-          "Altior Logistics is in development. An early version is running on a staging site, organised around orders, operations and remittance. It has not launched yet.",
+          "Each line of business has its own page: marine support, oil and gas support, civil construction and remodelling, waste management and tank cleaning, and general services.",
+          "Around them sit the company profile, core values, projects, clients and a contact page with a message form.",
         ],
+      },
+      {
+        title: "Outcome",
+        body: ["The site is live at westernpacificsolutionslimited.com."],
       },
     ],
   },

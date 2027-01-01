@@ -47,7 +47,7 @@ PR #1 merged `wip/multipage-site` into `main` while the branch was half-built (5
 ## SEO (11 Dec 2026, done by Claude)
 
 - [x] robots, sitemap, manifest, a 192px icon and an Apple icon. Per-page canonical, titles and share cards through `pageMeta()`. Organization and WebSite JSON-LD.
-- [x] `/work/altior-logistics` is `noindex` and left out of the sitemap while it's in progress.
+- [x] Altior Logistics is off the site (entry and screenshots removed) until it launches and Altior agrees in writing.
 - [ ] Gideon: verify eduralabs.com in Google Search Console (Domain property, DNS TXT record on Hostinger), then submit the sitemap and request indexing for `/`.
 - [x] The LinkedIn company page exists (confirmed by Gideon) and is now in `sameAs` in the layout's JSON-LD.
 
