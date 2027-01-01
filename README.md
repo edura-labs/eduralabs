@@ -35,8 +35,9 @@ npm run lint && npm run build
 | `/work/[slug]` | Case study: headline, spec, visit link, screenshots, story, next project. One page per entry in `content/work.ts` |
 | `/about` | Vision and mission, core values, how we work, the CEO last |
 | `/launchpad` | Programme page with its own deep band: requirements, who it's for, what you get, steps, FAQ, application form |
-| `/contact` | Brief form with what happens next beside it |
+| `/contact` | Brief form with what happens next beside it (below it on phones and tablets) |
 | `/privacy` | Website privacy policy, linked from the footer and both forms |
+| Not found | `app/not-found.tsx`, for any unknown address, with links to Work and Contact |
 
 Work cards use the lead screenshot in each project's `shots` array. Case studies show the cover and additional captures in browser and phone frames. In-progress projects can show snapshots, with the staging address omitted from the project data.
 
@@ -65,6 +66,10 @@ There is one form component (`components/contact-form.tsx`), laid out like nexah
 - Icons: `app/icon.svg`, `app/icon.png` (192px, the size Google wants for results), `app/apple-icon.png`, and `public/brand/icon-192.png` / `icon-512.png` for `app/manifest.ts`.
 - Google Search Console: verify with a **Domain property** using a DNS TXT record on Hostinger. No file is needed in the repo. Then submit `https://eduralabs.com/sitemap.xml`.
 
+## Security headers
+
+`next.config.ts` sends `nosniff`, a referrer policy, a permissions policy and a ban on framing the site with every response. There is no `script-src` policy, because the theme and intro scripts are inline.
+
 ## Motion rules
 
 - All scroll motion runs from `components/motion.tsx` through data attributes: `data-speed` (parallax), `data-reveal` (fade up once), `data-line` (statement lines).
@@ -75,7 +80,7 @@ There is one form component (`components/contact-form.tsx`), laid out like nexah
 
 ## Responsive
 
-Checked at 390px (phone) and 1440px (desktop), light and dark. Layouts stack below 768px, the nav collapses to logo, theme button and Menu, grids drop to two or one column, and the world map widens past the card so cities stay legible.
+Checked at 390px (phone) and 1440px (desktop), light and dark. Layouts stack below 768px, the nav collapses to logo, theme button and Menu, grids drop to two or one column, and the world map widens past the card.
 
 ## Contact form setup
 
@@ -90,3 +95,9 @@ Without a key the form tells visitors to email <hello@eduralabs.com> directly.
 2. Vercel → Settings → Domains → add `eduralabs.com` and `www.eduralabs.com`.
 3. Hostinger → DNS records, using the values Vercel shows (usually `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`). Remove old `A`/`CNAME` records on `@`/`www`; leave MX and TXT records alone, since they carry email.
 4. Wait for "Valid configuration" in Vercel. HTTPS is automatic.
+
+## Eduralabs Studio
+
+Run `npm run build` then `node studio/build.mjs`. Open `studio/dist/Eduralabs Studio.html` locally in Chrome. The build embeds the studio logo and fonts from the website build. The editor runs offline and sits outside the public site.
+
+Choose a template or blank canvas. Select a layer to edit its properties, drag to move, or use the upper and lower handles to rotate and resize. Save project downloads editable JSON, including imported images. Open restores that file. Save before closing the tab. Export supports PNG, SVG and the browser’s Save as PDF print option.

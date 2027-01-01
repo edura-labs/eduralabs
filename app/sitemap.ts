@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { projects } from "@/content/work";
 
 // A fixed date (not new Date()) keeps the sitemap stable between builds. Bump it when content changes.
-const lastModified = "2026-12-11";
+const lastModified = "2027-01-01";
 const url = (path: string) => `${site.meta.url}${path}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {

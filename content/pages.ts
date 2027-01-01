@@ -122,12 +122,24 @@ const pages = {
         body: "We use enquiries to reply and discuss your project or request. We use application details to assess eligibility, review your application and contact you about Launchpad.",
       },
       {
-        title: "Service providers",
-        body: "Vercel hosts this website and may process technical request data such as IP addresses to operate and secure it. Web3Forms processes website form submissions and delivers them to our inbox.",
+        title: "Why we can use it",
+        body: "We use enquiry and application details to take the steps you ask for before any agreement, such as replying, scoping a project or reviewing an application. We use technical request data because we have a legitimate interest in keeping the website running and secure.",
       },
       {
-        title: "Theme preference",
-        body: "If you select a theme, the website saves that choice in your browser's local storage. You can clear it in your browser settings.",
+        title: "Service providers",
+        body: "Vercel hosts this website and may process technical request data such as IP addresses to operate and secure it. Web3Forms processes website form submissions and delivers them to our inbox. Hostinger provides our email.",
+      },
+      {
+        title: "Where it is processed",
+        body: "Eduralabs works remotely and these providers operate internationally, so your information may be processed outside the country you live in.",
+      },
+      {
+        title: "Browser storage",
+        body: "If you select a theme, the website saves that choice in your browser's local storage. It also notes in session storage that the opening animation has played, until you close the tab. We do not use advertising or analytics cookies.",
+      },
+      {
+        title: "Your rights",
+        body: "Depending on where you live, you can ask for a copy of your information, have it corrected or deleted, or object to how we use it. You can also complain to your data protection authority. In Nigeria, that is the Nigeria Data Protection Commission.",
       },
       {
         title: "External links",
@@ -138,6 +150,12 @@ const pages = {
       title: "Questions and requests",
       body: "To ask about your information, request access or correction, or ask us to delete it, email",
     },
+  },
+
+  notFound: {
+    label: "404",
+    title: "We can't find that page.",
+    intro: "The link may be old, or the page may have moved. Try one of these instead.",
   },
 
   work: {
