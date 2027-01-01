@@ -66,6 +66,7 @@ export default function AboutPage() {
           <p className="label">{about.ceo.role}</p>
           <h2 className="display mt-4 text-[2.25rem] md:text-[4rem]" data-reveal>{about.ceo.name}</h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted" data-reveal>{about.ceo.bio}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted" data-reveal>{about.ceo.team}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a href={about.ceo.portfolio} target="_blank" rel="noopener" className="btn-secondary" data-magnetic>See Gideon’s work ↗</a>
             <Link href="/contact" className="btn-primary" data-magnetic>Start a project</Link>

@@ -136,8 +136,6 @@ export default function WorldCta() {
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); clearInterval(tick); };
   }, []);
 
-  const pins = g.cities;
-
   return (
     <section aria-labelledby="global-title" className="px-4 py-16 md:px-10">
       <div className="world-card relative mx-auto max-w-7xl overflow-hidden rounded-[36px] px-6 pt-20 text-center md:pt-24">
@@ -153,17 +151,6 @@ export default function WorldCta() {
         </div>
         <div ref={box} aria-hidden data-speed="0.18" className="world-map pointer-events-none relative left-1/2 -mt-10 aspect-[180/67] w-[175%] -translate-x-1/2 md:-mt-16 md:w-[min(100%,1240px)]">
           <canvas ref={canvas} className="absolute inset-0 size-full" />
-          {pins.map((p, k) => (
-            <span
-              key={p.name}
-              ref={(n) => { labels.current[k] = n; }}
-              className="world-pin absolute -translate-x-1/2 translate-y-3"
-              style={{ left: `${px(p.lon) * 100}%`, top: `${py(p.lat) * 100}%` }}
-            >
-              <span className="font-medium">{p.name}</span>
-              <span data-time className="ml-1.5 font-mono opacity-60" />
-            </span>
-          ))}
         </div>
       </div>
     </section>
