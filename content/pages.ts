@@ -4,9 +4,9 @@
 const pages = {
   about: {
     eyebrow: "About Eduralabs",
-    title: "A software studio that stays close.",
+    title: "The people who build it are the people you talk to.",
     intro:
-      "Eduralabs is a remote-first software studio. We design and build web, mobile and AI products for companies, and we work with you from the first idea to the product in people's hands.",
+      "Eduralabs is a remote-first software studio. We design, build and maintain web and mobile products for companies, from the first idea to the product in people's hands.",
     vision: {
       title: "Our vision",
       text: "A world where every person and business can watch their product idea become real, and feel close to it at every step.",
@@ -16,18 +16,16 @@ const pages = {
       text: "We design and build web, mobile and AI products with our clients, working closely and in the open. Through Eduralabs Launchpad, we train the next generation of builders on real work.",
     },
     values: [
-      { name: "Close to the client", body: "You talk directly to the people designing and building your product. No layers, no handoffs, no guessing." },
-      { name: "Craft", body: "We care about the details people notice and the ones they don't: clear flows, clean code, fast screens." },
+      { name: "Close to the client", body: "You deal directly with the person leading your build. No layers, no handoffs." },
       { name: "Honest about scope, cost and risk", body: "We tell you what something will take, what could go wrong, and when an idea is not worth building yet." },
-      { name: "Remote, not distant", body: "We work from anywhere, but you always know what we are doing, what is next and who to ask." },
-      { name: "Grow people", body: "We teach as we build. Students and new graduates learn on real products alongside our team." },
-      { name: "Ship, then improve", body: "We release in small steps you can use, then keep measuring, fixing and making it better." },
+      { name: "Ship, then improve", body: "We release in small steps you can use, then keep fixing and improving." },
     ],
     processNote: "Every project follows the same rhythm: discover, design, build, grow.",
     ceo: {
       name: "Gideon Chukwuoma",
       role: "Founder and CEO",
-      bio: "Gideon is a software developer who builds web and mobile products, working mainly in Flutter and Next.js. He founded Eduralabs as a remote-first studio, so companies anywhere can work directly with the people designing and building their product.",
+      bio: "Gideon is a Senior Developer at Payecards, where he builds the Payecards and Payecards Business mobile apps in Flutter, a framework for building mobile applications. He also builds web products in Next.js. He founded Eduralabs so companies anywhere can work directly with the person leading their build.",
+      team: "Founded and run by Gideon Chukwuoma. For larger projects we bring in trusted freelance specialists, and Gideon stays your single point of contact.",
       photo: "/team/gideon.webp",
       portfolio: "https://gideonchukwuoma.com",
     },
@@ -38,7 +36,7 @@ const pages = {
     eyebrow: "Training young minds",
     title: "Learn by building real products.",
     intro:
-      "Eduralabs Launchpad is our training programme for students and fresh graduates. You join our team remotely, work on live products, and learn from people who design and ship software for a living.",
+      "Eduralabs Launchpad is our training programme for students and fresh graduates. You join us remotely, work on live products, and learn from people who design and ship software for a living.",
     forWho: [
       "University and polytechnic students in tech and design",
       "Fresh graduates looking for their first real project",
@@ -50,7 +48,7 @@ const pages = {
       "A laptop and a reliable internet connection",
     ],
     offers: [
-      "Real work on live products with our team",
+      "Real work on live products with us",
       "Mentorship from the people building them",
       "Regular code and design reviews",
       "A certificate and a reference when you complete the programme",
@@ -58,7 +56,7 @@ const pages = {
     steps: [
       { name: "Apply", body: "Fill in the form below. Tell us about yourself and the track you want to join." },
       { name: "Short interview", body: "A short video call to get to know you and agree on time, duration and expectations." },
-      { name: "Placement on a real project", body: "You join a live project in your track and work alongside our team." },
+      { name: "Placement on a real project", body: "You join a live project in your track and work alongside us." },
       { name: "Review and reference", body: "We review your work with you. Complete the programme and you get a certificate and a reference." },
     ],
     tracks: ["Software engineering", "Product design", "AI and data"],
@@ -85,7 +83,7 @@ const pages = {
   contact: {
     eyebrow: "Contact",
     title: "Tell us what you are building.",
-    sub: "Share a few details. We will reply by email.",
+    sub: "Send a short brief. We reply by email within three business days.",
     kinds: [
       { value: "project", label: "Start a project", subjectPrefix: "Project enquiry" },
       { value: "partnership", label: "Partnership", subjectPrefix: "Partnership" },
@@ -104,7 +102,7 @@ const pages = {
     reach: ["Email", "WhatsApp", "Phone call"],
     steps: [
       { name: "Send your brief", body: "A few clicks and a line or two about the idea." },
-      { name: "We reply", body: "A person on our team reads every brief and replies by email." },
+      { name: "We reply", body: "We read every brief and reply by email within three business days." },
       { name: "We plan it together", body: "A short call to agree scope, timeline and cost before any work starts." },
     ],
   },
