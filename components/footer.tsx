@@ -26,7 +26,7 @@ export default function Footer() {
             <li><Link href="/launchpad" className="hover:text-accent">Apply to Launchpad</Link></li>
             <li><Link href={footer.privacy.href} className="inline-flex min-h-11 items-center hover:text-accent">{footer.privacy.label}</Link></li>
           </ul>
-          <p className="mt-8 text-sm text-muted">© Eduralabs · Remote-first, worldwide</p>
+          <p className="mt-8 text-sm text-muted">© 2027 Eduralabs · Remote-first, worldwide</p>
         </div>
       </div>
       <p className="footer-wordmark" aria-hidden>eduralabs</p>
